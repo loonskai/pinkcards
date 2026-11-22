@@ -13,7 +13,8 @@ pink_filter = "tag:pink"
 
 [zotero]
 base_url = "http://localhost:23119/api/users/0"
-pink_color = ""                 # fill from `inspect zotero` (annotationColor, e.g. "#e56eee"); sync of Zotero is skipped while empty
+annotation_type = "underline"   # which annotations to import: underline | highlight | ...
+color = ""                      # optional: also require this annotationColor (e.g. "#ffd400"); empty = any color
 
 [gsheets]
 service_account_file = "./secrets/google_service_account.json"

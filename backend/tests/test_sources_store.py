@@ -60,10 +60,13 @@ def test_readwise_pink_filter_and_pagination(settings):
     assert res.notes[0].book_title == "B" and res.cursor
 
 
-def test_zotero_filter_and_cursor(settings):
-    ann = lambda k, color, mod: {"key": k, "data": {"key": k, "itemType": "annotation", "annotationText": f"t{k}",
-                                                    "annotationColor": color, "dateModified": mod, "parentItem": "ATT"}}
-    items = [ann("A", "#e56eee", "2024-03-02T00:00:00Z"), ann("B", "#ffd400", "2024-03-01T00:00:00Z")]
+def test_zotero_underline_filter_and_cursor(settings):
+    ann = lambda k, typ, color, mod: {"key": k, "data": {"key": k, "itemType": "annotation", "annotationType": typ,
+                                                         "annotationText": f"t{k}", "annotationColor": color,
+                                                         "dateModified": mod, "parentItem": "ATT"}}
+    items = [ann("A", "underline", "#e56eee", "2024-03-02T00:00:00Z"),
+             ann("B", "highlight", "#e56eee", "2024-03-01T00:00:00Z"),
+             ann("C", "underline", "#ffd400", "2024-02-28T00:00:00Z")]
 
     def handler(req):
         p = req.url.path
@@ -76,10 +79,12 @@ def test_zotero_filter_and_cursor(settings):
 
     src = ZoteroSource(settings, httpx.Client(transport=httpx.MockTransport(handler)))
     res = src.fetch(None)
-    assert [n.source_id for n in res.notes] == ["A"]
+    assert [n.source_id for n in res.notes] == ["A", "C"]  # underlines of any color; highlight ignored
     assert res.notes[0].book_title == "Book" and res.notes[0].author == "Jan Kowalski"
     assert res.cursor == "2024-03-02T00:00:00Z"
     assert src.fetch(res.cursor).notes == []  # nothing newer
+    settings.zotero.color = "#ffd400"
+    assert [n.source_id for n in src.fetch(None).notes] == ["C"]
 
 
 def test_backup_restore_roundtrip_and_rotation(settings, store):

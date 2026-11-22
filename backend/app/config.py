@@ -27,7 +27,8 @@ class ReadwiseCfg(BaseModel):
 
 class ZoteroCfg(BaseModel):
     base_url: str = "http://localhost:23119/api/users/0"
-    pink_color: str = ""
+    annotation_type: str = "underline"   # highlight | underline | image | note | ink
+    color: str = ""                      # optional extra filter on annotationColor; empty = any
 
 
 class GsheetsCfg(BaseModel):

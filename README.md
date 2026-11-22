@@ -1,6 +1,6 @@
 # pinkcards — Kindle/Zotero/Sheets → Anki cloze cards
 
-A local pipeline. Pink highlights from Kindle (via Readwise) and Zotero, plus Google Sheets word lists, go to an LLM that writes cloze cards. You review each card in a web UI, then push it to Anki through AnkiConnect, or export an `.apkg`.
+A local pipeline. Pink highlights from Kindle (via Readwise) and underlined text in Zotero, plus Google Sheets word lists, go to an LLM that writes cloze cards. You review each card in a web UI, then push it to Anki through AnkiConnect, or export an `.apkg`.
 
 Everything runs on your machine. Nothing is ever written back to any source.
 
@@ -62,13 +62,15 @@ The export pagination field is assumed to be `nextPageCursor`. If `inspect` show
 ### 3. Zotero
 
 1. In Zotero: Settings → Advanced → tick "Allow other applications on this computer to communicate with Zotero". Keep Zotero running.
-2. Run `uv run anki-cloze inspect zotero` and read `annotationColor` on one of your pink annotations.
-3. Put that value in the config. Zotero sync is refused while it's empty.
+2. Words are picked up from **underline** annotations (any color). This is controlled by `annotation_type`; set it to `highlight` to go back to highlights. To also require a specific color, set `color` to its `annotationColor` value (see `uv run anki-cloze inspect zotero`).
 
 ```toml
 [zotero]
-pink_color = "#e56eee"              # use YOUR value from inspect
+annotation_type = "underline"
+color = ""                          # optional, e.g. "#ffd400"
 ```
+
+Zotero's cursor only moves forward. If you change `annotation_type` or `color` after a sync, older annotations of the new kind won't be re-read.
 
 ### 4. Google Sheets (service account)
 
@@ -206,7 +208,7 @@ Without it the content still shows, just unstyled. The back template should alre
 
 ## Daily use
 
-1. Add words: pink highlights in Kindle or Zotero, or rows in your sheets.
+1. Add words: pink highlights in Kindle or underlines in Zotero, or rows in your sheets.
 2. **Sync** backs up the database, pulls new items, and generates up to `sync.max_cards_per_sync` (50) cards. Words from Google Sheets are generated first, then Kindle/Zotero, oldest first. Repeat Sync to work through a backlog.
 3. Review in the queue. You can approve, edit, regenerate (with an optional instruction), change the language, add another meaning, add a new form, or reject. Cards flagged "already known" default to skip. "Add new form" gives you another inflection of the same word.
 4. **Push to Anki** sends approved cards (with their audio). Failed ones stay queued for retry.
@@ -245,7 +247,7 @@ The database (`data/anki-cloze.db`) is backed up automatically before every Sync
 | Readwise down | Check `READWISE_TOKEN`. |
 | Readwise syncs nothing | `pink_filter` doesn't match. Re-run `inspect readwise`. |
 | Zotero down | Zotero isn't running, or the "allow other applications" setting is off. |
-| Zotero: `pink_color is empty` | Fill `zotero.pink_color` (step 3). |
+| Zotero syncs nothing | No annotations of the configured `annotation_type` (and `color`). Run `inspect zotero` to see what you have. |
 | Google down | See the status messages in step 4. |
 | AnkiConnect down | Anki isn't running, or AnkiConnect isn't installed. |
 | AnkiConnect: fields mismatch or deck missing | See step 5. |

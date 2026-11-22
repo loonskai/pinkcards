@@ -10,7 +10,7 @@ def settings(tmp_path):
         root=tmp_path,
         store={"db_path": str(tmp_path / "t.db"), "backup_dir": str(tmp_path / "bk"), "backup_keep": 3},
         readwise={"pink_filter": "tag:pink|color:pink"},
-        zotero={"pink_color": "#e56eee"},
+        zotero={"annotation_type": "underline"},
         gsheets={"sheets": {"pl": "SHEETPL"}},
         generator={"model": "test/model", "prompt_version": "v1"},
         anki={"decks": {"pl": "Polish", "fr": "French", "en": "English"}},

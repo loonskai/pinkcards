@@ -72,9 +72,8 @@ class ZoteroSource(SourceAdapter):
         return info
 
     def fetch(self, updated_after: str | None) -> FetchResult:
-        color = self.s.zotero.pink_color.lower()
-        if not color:
-            raise RuntimeError("zotero.pink_color is empty in config.toml; run `inspect zotero` first")
+        want_type = self.s.zotero.annotation_type.lower()
+        color = self.s.zotero.color.lower()
         cache: dict = {}
         notes: list[SourceNote] = []
         newest = updated_after
@@ -83,7 +82,9 @@ class ZoteroSource(SourceAdapter):
             modified = d.get("dateModified")
             if modified and (newest is None or modified > newest):
                 newest = modified
-            if (d.get("annotationColor") or "").lower() != color:
+            if (d.get("annotationType") or "").lower() != want_type:
+                continue
+            if color and (d.get("annotationColor") or "").lower() != color:
                 continue
             text = (d.get("annotationText") or "").strip()
             if not text:
