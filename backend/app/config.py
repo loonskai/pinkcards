@@ -47,7 +47,7 @@ class GeneratorCfg(BaseModel):
 class AnkiCfg(BaseModel):
     connect_url: str = "http://localhost:8765"
     note_type: str = "Cloze"
-    expected_fields: list[str] = ["Text", "Expression", "Translation", "Picture", "HINT", "NOTE", "Audio"]
+    expected_fields: list[str] = ["Text", "Expression", "Translation", "HINT", "NOTE", "Audio"]
     decks: dict[str, str] = Field(default_factory=dict)
 
 
@@ -76,6 +76,12 @@ class DetailsCfg(BaseModel):
     languages: dict[str, DetailsLangCfg] = Field(default_factory=dict)
 
 
+class ReversoCfg(BaseModel):
+    enabled: bool = True
+    session_file: str = "./secrets/reverso_session.json"
+    profile_dir: str = "./data/reverso-profile"
+
+
 class LangCfg(BaseModel):
     native: str = "ru"
 
@@ -92,6 +98,7 @@ class Settings(BaseModel):
     apkg: ApkgCfg = ApkgCfg()
     tts: TtsCfg = TtsCfg()
     details: DetailsCfg = DetailsCfg()
+    reverso: ReversoCfg = ReversoCfg()
     lang: LangCfg = LangCfg()
     openrouter_api_key: str = ""
     readwise_token: str = ""

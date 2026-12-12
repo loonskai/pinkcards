@@ -381,7 +381,7 @@ def test_push_refuses_cards_whose_audio_is_missing(tsettings, tstore):
 
 # ---------- AnkiConnect startup check ----------
 def test_check_reports_missing_audio_field(tsettings):
-    old = FakeAnki(fields=["Text", "Expression", "Translation", "Picture", "HINT", "NOTE"])
+    old = FakeAnki(fields=["Text", "Expression", "Translation", "HINT", "NOTE"])
     p = anki_for(tsettings, old).check()
     assert len(p) == 1
     assert p[0] == "add a field named Audio to note type 'Cloze' and put {{Audio}} on the back template -- see README"
@@ -391,7 +391,7 @@ def test_check_reports_missing_audio_field(tsettings):
 
 
 # ---------- apkg ----------
-def test_apkg_has_media_and_seven_fields(tsettings, tstore, monkeypatch):
+def test_apkg_has_media_and_six_fields(tsettings, tstore, monkeypatch):
     import genanki
 
     captured = {}
@@ -410,8 +410,8 @@ def test_apkg_has_media_and_seven_fields(tsettings, tstore, monkeypatch):
     fr = tstore.get_card(cs["fr"]["id"])
     assert captured["media"] == [str(tsettings.audio_dir / fr["audio_file"])]
     notes = [n for d in captured["decks"] for n in d.notes]
-    assert all(len(n.fields) == 7 for n in notes)
-    assert {n.fields[6] for n in notes} == {f"[sound:{fr['audio_file']}]", ""}
+    assert all(len(n.fields) == 6 for n in notes)
+    assert {n.fields[5] for n in notes} == {f"[sound:{fr['audio_file']}]", ""}
     assert sink.last_path.exists()
     import zipfile
     names = zipfile.ZipFile(sink.last_path).namelist()

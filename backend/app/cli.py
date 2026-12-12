@@ -7,13 +7,7 @@ from pathlib import Path
 
 from .config import load_settings
 from .store.backup import make_backup, restore_backup
-
-
-SAMPLES = {
-    "fr": "Il ne mange jamais de pain, mais elle a mangé une pomme hier soir.",
-    "pl": "Wczoraj wieczorem skoczył do wody, bo było bardzo gorąco.",
-    "en": "She hadn't expected him to arrive so early on a Sunday morning.",
-}
+from .tts.base import SAMPLES
 
 
 def inspect_tts(s, voices: list[str] | None = None) -> int:
@@ -70,21 +64,93 @@ def inspect_tts(s, voices: list[str] | None = None) -> int:
     return 0
 
 
+def reverso_connect(s) -> int:
+    from .sources.reverso_auth import ReversoError, connect_via_browser
+
+    print("Opening Chrome… sign in to Reverso (\"Sign in with Google\") in that window. Timeout: 5 minutes.")
+    try:
+        path = connect_via_browser(s, on_status=lambda st: print(" ", st))
+    except ReversoError as e:
+        print("FAILED:", e)
+        return 1
+    print("session saved to", path)
+    return 0
+
+
+def reverso_cookie(s, user_agent: str | None) -> int:
+    from .sources.reverso_auth import ReversoError, save_pasted_cookie
+
+    print("Paste the Cookie request header value (DevTools → Network → any request to reverso.net), then Ctrl-D:")
+    try:
+        path = save_pasted_cookie(s, sys.stdin.read(), user_agent)
+    except ReversoError as e:
+        print("FAILED:", e)
+        return 1
+    print("session saved to", path)
+    return 0
+
+
+def inspect_reverso(s, limit: int, save: str | None) -> int:
+    """Raw favourites JSON + which access path worked. Tries httpx+cookies first, then in-browser fetch."""
+    from .sources.reverso_auth import ReversoError, ReversoNotConnected, fetch_page_browser, fetch_page_httpx, load_session
+
+    try:
+        sess = load_session(s)
+    except ReversoNotConnected as e:
+        print(f"Reverso: {e}. Run `uv run anki-cloze reverso-connect` (or `reverso-cookie`) first.")
+        return 1
+    print(f"session source: {sess.source}; cookie names: {', '.join(sess.names)}")
+    attempts = []
+    page = None
+    for name, fn in (("httpx+cookies", fetch_page_httpx), ("browser (fetch inside headed Chrome)", fetch_page_browser)):
+        try:
+            r = fn(s, 0, max(limit, 1))
+        except ReversoError as e:
+            attempts.append(f"{name}: {e}")
+            continue
+        attempts.append(f"{name}: {r.kind} (HTTP {r.status}) {r.detail}".rstrip())
+        if r.kind == "ok":
+            page = r
+            break
+    print("\n".join(["access attempts:", *("  " + a for a in attempts)]))
+    if not page:
+        print("\nNo working access path. If the browser attempt says not_logged_in, the session expired: reconnect.")
+        return 1
+    d = page.data
+    items = d.get("results", [])[:limit]
+    print(f"\nPATH USED: {page.path}   total favourites: {d.get('numTotalResults')}   top-level keys: {sorted(d)}")
+    out = json.dumps({"path": page.path, "numTotalResults": d.get("numTotalResults"), "results": items},
+                     indent=2, ensure_ascii=False)
+    if save:
+        Path(save).write_text(out, "utf-8")
+    print(out)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="anki-cloze")
     sub = p.add_subparsers(dest="cmd", required=True)
     ins = sub.add_parser("inspect", help="print raw JSON from a source, unfiltered")
-    ins.add_argument("source", choices=["readwise", "zotero", "sheets", "tts"])
+    ins.add_argument("source", choices=["readwise", "zotero", "sheets", "reverso", "tts"])
     ins.add_argument("--limit", type=int, default=10)
     ins.add_argument("--voices", help="tts: comma-separated voices to sample for each enabled language "
                                       "(default: the configured voice)")
     ins.add_argument("--save", help="write output to this file (sanitize before committing!)")
+    sub.add_parser("reverso-connect", help="open Chrome, sign in to Reverso by hand, save the session")
+    rc = sub.add_parser("reverso-cookie", help="fallback: store a Cookie header copied from DevTools (read from stdin)")
+    rc.add_argument("--user-agent", help="the browser's User-Agent (Cloudflare ties cf_clearance to it)")
     sub.add_parser("backup", help="back up the DB now")
     rs = sub.add_parser("restore", help="restore the DB from a backup file")
     rs.add_argument("file")
     args = p.parse_args(argv)
     s = load_settings()
 
+    if args.cmd == "inspect" and args.source == "reverso":
+        return inspect_reverso(s, args.limit, args.save)
+    if args.cmd == "reverso-connect":
+        return reverso_connect(s)
+    if args.cmd == "reverso-cookie":
+        return reverso_cookie(s, args.user_agent)
     if args.cmd == "inspect" and args.source == "tts":
         return inspect_tts(s, args.voices.split(",") if args.voices else None)
     if args.cmd == "inspect":

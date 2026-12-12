@@ -1,7 +1,9 @@
 :root { font-family: system-ui, sans-serif; color: #222; background: #f6f6f8; }
 body { margin: 0; }
 .app { max-width: 920px; margin: 0 auto; padding: 12px; }
-.statusbar { display: flex; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; background: #f6f6f8; padding: 6px 0; z-index: 1; }
+.statusbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; justify-content: space-between; position: sticky; top: 0; background: #f6f6f8; padding: 6px 0; z-index: 2; }
+.status-pills { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.view-toggle { display: flex; gap: 4px; }
 .pill { padding: 3px 10px; border-radius: 12px; font-size: 13px; }
 .pill.ok { background: #d8f3dc; } .pill.bad { background: #ffd6d6; }
 .toolbar, .filters { display: flex; gap: 8px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
@@ -43,3 +45,32 @@ button.danger { color: #c92a2a; }
 .pc-details .pc-label { font-weight: 600; }
 .pc-source { font-size: 0.75em; opacity: 0.6; margin-top: 0.6em; }
 button.play { font-size: 15px; padding: 4px 14px; }
+
+/* Job progress bar & per-card job indicator */
+.job-bar { background: #fff; border: 1px solid #d0ebff; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.job-bar-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 14px; }
+.progress-track { height: 6px; background: #e9ecef; border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; background: #1c7ed6; transition: width .25s ease; }
+.progress-fill.indeterminate { width: 35%; animation: indet 1.2s ease-in-out infinite; }
+@keyframes indet { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+.card-job { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: #1c7ed6; }
+button.small-btn { padding: 2px 8px; font-size: 12px; }
+
+/* Settings tab */
+.settings { margin-top: 8px; }
+.settings-section { margin: 16px 0; }
+.settings-section h2 { margin: 0 0 8px; font-size: 18px; }
+.settings-card h3 { margin: 0; font-size: 16px; }
+.settings-card-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.settings-actions { display: flex; align-items: center; gap: 8px; }
+.setting-row { display: grid; gap: 4px; margin: 10px 0; }
+.field-head { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.field-label { font-weight: 600; color: #333; }
+.badge.modified { background: #d0ebff; color: #1971c2; }
+.link-btn { border: none; background: none; color: #1971c2; padding: 0; font-size: 12px; text-decoration: underline; }
+.setting-row input, .setting-row select, .setting-row textarea { padding: 6px 8px; border: 1px solid #ccc; border-radius: 6px; font: inherit; background: #fff; }
+.setting-row select:disabled { background: #f1f3f5; color: #666; }
+.toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; cursor: pointer; }
+.inline-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.sample-audio { height: 34px; margin-top: 4px; }
+.prompt-area { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; line-height: 1.45; resize: vertical; }

@@ -11,6 +11,7 @@ import time
 import httpx
 
 from ..config import Settings
+from ..user_settings import UserSettings
 from .base import TTS, TTSError
 
 SPEECH_URL = "https://openrouter.ai/api/v1/audio/speech"
@@ -33,27 +34,35 @@ def _looks_like_mp3(b: bytes) -> bool:
 
 
 class OpenRouterTTS(TTS):
-    def __init__(self, settings: Settings, client: httpx.Client | None = None, sleep=time.sleep):
+    def __init__(self, settings: Settings, client: httpx.Client | None = None, sleep=time.sleep,
+                 user_settings: UserSettings | None = None):
         self.s = settings
+        self.us = user_settings or UserSettings(settings)
         self.client = client or httpx.Client(timeout=120)
         self._sleep = sleep
         self._health_cache: tuple[float, tuple[bool, str]] | None = None
 
+    def invalidate_cache(self) -> None:
+        self._health_cache = None
+
     @property
     def model(self) -> str:  # type: ignore[override]
-        return self.s.tts.model
+        return self.us.tts_model
 
     @property
     def _headers(self):
         return {"Authorization": f"Bearer {self.s.openrouter_api_key}", "Content-Type": "application/json"}
 
-    def voice_for(self, language: str) -> str:
-        cfg = self.s.tts.languages.get(language)
-        return cfg.voice if cfg else ""
+    def voice_for(self, language: str, us: UserSettings | None = None) -> str:
+        return (us or self.us).tts_voice(language)
 
-    def _format(self) -> str:
+    def instruction_for(self, language: str, us: UserSettings | None = None) -> str:
+        return (us or self.us).tts_voice_instruction(language)
+
+    def _format(self, model_id: str | None = None) -> str:
+        mdl = model_id or self.model
         # Gemini only does pcm; everything else gets the configured format (mp3).
-        return "pcm" if self.model.startswith("google/") else self.s.tts.format
+        return "pcm" if mdl.startswith("google/") else self.s.tts.format
 
     @staticmethod
     def _describe(e: Exception | None) -> str:
@@ -80,38 +89,47 @@ class OpenRouterTTS(TTS):
                         and e.response.status_code != 429:
                     break
                 self._sleep(2 ** attempt)
-        raise TTSError(f"OpenRouter TTS failed: {self._describe(last)} (model {self.model})")
+        raise TTSError(f"OpenRouter TTS failed: {self._describe(last)} (model {body.get('model')})")
 
-    def synthesize_raw(self, text: str, voice: str, fmt: str) -> httpx.Response:
-        return self._post({"model": self.model, "input": text, "voice": voice, "response_format": fmt})
+    def synthesize_raw(self, text: str, voice: str, fmt: str, *, model: str | None = None,
+                       instruction: str | None = None) -> httpx.Response:
+        body: dict = {"model": model or self.model, "input": text, "voice": voice, "response_format": fmt}
+        instr = (instruction or "").strip()
+        if instr:
+            body["instructions"] = instr
+        return self._post(body)
 
-    def synthesize(self, text: str, language: str, voice: str | None = None) -> bytes:
+    def synthesize(self, text: str, language: str, voice: str | None = None,
+                   instruction: str | None = None, *, model: str | None = None) -> bytes:
         # `language` is not sent: speech models detect it from the text.
+        mdl = model or self.model
         voice = voice or self.voice_for(language)
-        if not self.model or not voice:
+        if instruction is None:
+            instruction = self.instruction_for(language)
+        if not mdl or not voice:
             raise TTSError(f"TTS model/voice not configured for {language!r}")
         if not text.strip():
             raise TTSError("nothing to read")
-        fmt = self._format()
+        fmt = self._format(mdl)
         try:
-            r = self.synthesize_raw(text, voice, fmt)
+            r = self.synthesize_raw(text, voice, fmt, model=mdl, instruction=instruction)
         except TTSError as e:
             # Unknown model that only does pcm: retry once with pcm.
             if fmt != "pcm" and "HTTP 400" in str(e) and "pcm" in str(e):
-                r = self.synthesize_raw(text, voice, "pcm")
+                r = self.synthesize_raw(text, voice, "pcm", model=mdl, instruction=instruction)
             else:
                 raise
         ctype = r.headers.get("content-type", "")
         data = r.content
         if "json" in ctype or not data:
-            raise TTSError(f"OpenRouter TTS returned no audio: {data[:200]!r} (model {self.model})")
+            raise TTSError(f"OpenRouter TTS returned no audio: {data[:200]!r} (model {mdl})")
         if "pcm" in ctype or (fmt == "pcm" and not _looks_like_mp3(data)):
             m = re.search(r"rate=(\d+)", ctype)
             c = re.search(r"channels=(\d+)", ctype)
             return pcm_to_mp3(data, int(m.group(1)) if m else 24000, int(c.group(1)) if c else 1)
         if _looks_like_mp3(data):
             return data
-        raise TTSError(f"unexpected audio content-type {ctype!r} (model {self.model})")
+        raise TTSError(f"unexpected audio content-type {ctype!r} (model {mdl})")
 
     # ---- status / inspect ----
     def speech_models(self) -> list[dict]:
@@ -119,9 +137,31 @@ class OpenRouterTTS(TTS):
         r.raise_for_status()
         return r.json()["data"]
 
+    def validate_model(self, model_id: str) -> list[str]:
+        """Verify that `model_id` is an OpenRouter speech model. Returns its supported voices."""
+        if not model_id:
+            return []
+        if not self.s.openrouter_api_key:
+            raise ValueError("OPENROUTER_API_KEY not set; cannot validate TTS model")
+        try:
+            models = {m["id"]: m for m in self.speech_models()}
+        except (httpx.HTTPError, KeyError, ValueError) as e:
+            raise ValueError(f"Could not reach OpenRouter speech models API: {e}") from e
+        m = models.get(model_id)
+        if not m:
+            raise ValueError(f"Model {model_id!r} is not an OpenRouter speech model")
+        return list(m.get("supported_voices") or [])
+
+    def voices_for_model(self, model_id: str | None = None) -> dict:
+        mdl = model_id or self.model
+        if not mdl:
+            return {"model": "", "voices": []}
+        voices = self.validate_model(mdl)
+        return {"model": mdl, "voices": voices}
+
     def health(self) -> tuple[bool, str]:
         """Config sanity (model exists, voices are valid) for the enabled languages. Cached for 5 min."""
-        langs = [l for l in self.s.tts.languages if self.s.tts_enabled(l)]
+        langs = sorted(l for l in set(self.s.tts.languages) | {"en", "pl", "fr"} if self.us.tts_enabled(l))
         if not langs:
             return True, "tts off"
         if self._health_cache and time.monotonic() - self._health_cache[0] < 300:

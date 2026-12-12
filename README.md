@@ -33,7 +33,7 @@ OPENROUTER_API_KEY=...     # https://openrouter.ai/keys
 READWISE_TOKEN=...         # https://readwise.io/access_token
 ```
 
-All other settings live in `config.toml`. **`.env` and `config.toml` are read only at startup, so restart `npm run dev` after editing them.**
+All other settings live in `config.toml`. **`.env` and infrastructure settings in `config.toml` (DB path, backup dir, service URLs, audio dir, apkg, source filters) are read at startup**, so restart `npm run dev` after editing them. User-editable settings (per-language decks, details, audio/voice/instructions, models, and prompts) are managed live in the **Settings** tab in the UI and stored in SQLite (falling back to `config.toml` as defaults).
 
 Open the UI and look at the status bar at the top. Each service (Readwise, Zotero, Google, AnkiConnect, OpenRouter) shows ok or down, and hovering a pill shows the reason. Sync needs OpenRouter plus at least one source, and Push needs AnkiConnect. The sections below walk through making each one green.
 
@@ -107,8 +107,8 @@ Status messages:
 
 1. Start Anki with AnkiConnect installed (it listens on `localhost:8765`).
 2. The checks Push needs:
-   - A note type named in `anki.note_type` (default `Cloze`) with fields exactly `Text, Expression, Translation, Picture, HINT, NOTE, Audio`, in that order (see "Audio (TTS)" below for `Audio`).
-   - Every deck in `[anki.decks]` exists. By default these are `Polish`, `French` and `English`. Create the missing ones, or edit the names or remove languages in `config.toml`.
+   - A note type named in `anki.note_type` (default `Cloze`) with fields exactly `Text, Expression, Translation, HINT, NOTE, Audio`, in that order (see "Audio (TTS)" below for `Audio`).
+   - Every deck in `[anki.decks]` exists. By default these are `Polish`, `French` and `English 2`. Create the missing ones, or edit the names or remove languages in `config.toml`.
 3. If "Cloze" turns out to be Anki's built-in note type (different fields), rename your own note type in Anki (for example "Cloze RU") and set `anki.note_type` to it. The app never renames anything for you.
 4. Add a `NOTE` field to the note type if it doesn't have one yet. The back template should already show `{{NOTE}}`.
 5. Add the `Audio` field and template by hand, once. See [Audio (TTS)](#audio-tts).
@@ -143,11 +143,13 @@ enabled = false         # per-language toggle; off = no audio, no cost
 
 A language gets audio only if `enabled = true`, `tts.model` is set **and** that language has a non-empty `voice`. For now only French is on. Polish and English cards are unaffected. Restart after editing.
 
-### Output format (verified against the live API)
+### Output format & voice instructions (verified against the live API)
 
 `GET /api/v1/models?output_modalities=speech` lists 38 speech models. The Google ones (`google/gemini-3.8-flash-tts`, `google/gemini-3.8-flash-lite-tts`, `google/gemini-3.1-flash-tts-preview`) all have the same 30 voices (Zephyr, Puck, Charon, Kore, Fenrir, Leda, …). Their prices per 1M tokens are $0.5 in / $9 out, $0.5 in / $6 out, and $1 in / $20 out.
 
 **Gemini TTS does not return mp3.** `POST /api/v1/audio/speech` with `response_format: "mp3"` gives `400 Gemini TTS only supports response_format="pcm"`, and `wav` is rejected by OpenRouter's schema. With `pcm` you get raw 24 kHz, 16-bit, mono audio (`content-type: audio/pcm;rate=24000;channels=1`). The app asks for `pcm` from `google/*` models and encodes it to mp3 locally with [`lameenc`](https://pypi.org/project/lameenc/) (a pip wheel, no `ffmpeg` needed). Other providers are asked for `mp3` directly.
+
+**Voice instructions (`instructions` parameter).** Verified against the live OpenRouter speech endpoint with `google/gemini-3.8-flash-tts`: passing a separate `instructions` field in the `POST /api/v1/audio/speech` JSON body steers pacing and accent without speaking the instruction itself (e.g. for a 13-word French sentence: baseline 4.7s, slow instruction 12.8s, fast instruction 1.9s; prepending the direction to `input` caused the model to speak it aloud). When a language's voice instruction is non-empty, it is sent via `instructions` and included in the audio hash (`text_hash`), so changing it invalidates cached audio for regeneration while keeping existing empty-instruction audio valid.
 
 ### Picking a voice by ear
 
@@ -206,12 +208,32 @@ In Anki: Tools → Manage Note Types → select your note type → Cards → **S
 
 Without it the content still shows, just unstyled. The back template should already show `{{NOTE}}`. For `.apkg` export the CSS is read from your collection, so it's included once you've added it.
 
+## Settings tab
+
+Switch between **Cards** and **Settings** in the header (the status bar stays visible). Changes are saved to SQLite (included in DB backups) and apply **immediately without restarting**. Every field shows a `modified` badge when overridden and has **Reset to default** to restore the `config.toml` / built-in value.
+
+- **Languages (`EN`, `PL`, `FR`)**:
+  - **Deck mapping**: dropdown of decks fetched live from AnkiConnect (`GET /api/anki/decks`), plus *None (unsupported)*. Disabled with a tooltip when AnkiConnect is down. Changing a deck updates unsent cards (`generated`, `approved`, `failed`) immediately; `sent`/`exported` cards are untouched.
+  - **Details** (grammar & word notes): on/off per language. Turning on does not backfill existing cards.
+  - **Audio (TTS)**: on/off, **voice** dropdown from the configured TTS model (`GET /api/tts/voices`), **Play sample** button (generates and plays a sample clip), and **Voice instruction** (optional delivery style direction).
+- **Models**: `generator.model` and `tts.model`. Validated on save against the OpenRouter models API (generator models must support `structured_outputs`; TTS models must be speech models).
+- **Prompts**: global system prompts (`Card system prompt`, `Details rules`, `Notes system prompt`). Only future generations use edited prompts; cards store a short hash of the effective prompts in `prompt_version` (old `"v2"` values stay readable). The JSON output schema and user-message builders are code and cannot be edited in the UI.
+
 ## Daily use
 
 1. Add words: pink highlights in Kindle or underlines in Zotero, or rows in your sheets.
 2. **Sync** backs up the database, pulls new items, and generates up to `sync.max_cards_per_sync` (50) cards. Words from Google Sheets are generated first, then Kindle/Zotero, oldest first. Repeat Sync to work through a backlog.
 3. Review in the queue. You can approve, edit, regenerate (with an optional instruction), change the language, add another meaning, add a new form, or reject. Cards flagged "already known" default to skip. "Add new form" gives you another inflection of the same word.
 4. **Push to Anki** sends approved cards (with their audio). Failed ones stay queued for retry.
+
+### Background jobs, progress & cancel
+
+Long-running actions (**Sync**, **Approve**, **Push**, **Export**, single-card LLM/TTS actions, and **Play sample**) run as in-process background jobs polled by the UI (~0.6 s). Reloading the page automatically re-attaches to any running job.
+
+- **Batch jobs (Sync, Approve)**: show phase, `done/total`, current item, and a **Cancel** button. Cancel is cooperative: the in-flight item finishes and is kept, remaining items stay pending/unapproved, and nothing is rolled back.
+- **Single-card jobs**: show a spinner and **Cancel** button on that card while other cards remain usable. Cancelling discards the result when the call returns so the card stays unchanged.
+- **Push / Export**: report progress (`done/total`) and cannot be cancelled.
+- **Concurrency**: Sync, Approve, Push, and Export exclude each other; card jobs may run in parallel on different cards (one per card). Conflicting starts return HTTP 409.
 
 Card format: `Text` is the cloze sentence, `Expression` is the base form, and `Translation` is Russian with the answer in `<b>`. `NOTE` holds the base form (when it differs), the optional [details](#grammar-and-word-notes-details) and the source line.
 

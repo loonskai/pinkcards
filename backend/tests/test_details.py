@@ -344,7 +344,7 @@ def test_migration_003_keeps_existing_data(tmp_path):
                  " VALUES('s:1','fr','Il {{c1::mange}}','manger','Base form: x<br>Notes','sent','a.mp3','now','now')")
     conn.commit(); conn.close()
     c = connect(path)
-    assert c.execute("PRAGMA user_version").fetchone()[0] == 3
+    assert c.execute("PRAGMA user_version").fetchone()[0] >= 3
     row = dict(c.execute("SELECT * FROM cards").fetchone())
     assert row["note"] == "Base form: x<br>Notes" and row["audio_file"] == "a.mp3" and row["status"] == "sent"
     assert row["details"] is None and row["details_stale"] == 0

@@ -51,7 +51,7 @@ class ApkgSink(Sink):
                     audio = f"[sound:{path.name}]"
             d.add_note(genanki.Note(
                 model=model,
-                fields=[c["text"], c["expression"], c["translation"], "", c.get("hint") or "", c.get("note") or "",
+                fields=[c["text"], c["expression"], c["translation"], c.get("hint") or "", c.get("note") or "",
                         audio],
                 tags=[t.replace(" ", "_") for t in (c.get("tags") or [])],
                 guid=genanki.guid_for(c["text"], c["expression"]),

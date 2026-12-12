@@ -34,12 +34,12 @@ prompt_version = "v2"
 [anki]
 connect_url = "http://localhost:8765"
 note_type = "Cloze"
-expected_fields = ["Text", "Expression", "Translation", "Picture", "HINT", "NOTE", "Audio"]
+expected_fields = ["Text", "Expression", "Translation", "HINT", "NOTE", "Audio"]
 
 [anki.decks]
 pl = "Polish"
 fr = "French"
-en = "English"
+en = "English 2"
 
 [tts]
 model = "google/gemini-3.8-flash-tts"   # exact OpenRouter speech model id; list them with `uv run anki-cloze inspect tts`
@@ -71,6 +71,11 @@ enabled = false
 [apkg]
 model_id = 1660407719467        # notetype id from the owner's Polish.apkg export
 export_dir = "./exports"
+
+[reverso]                       # Reverso Context favourites (private website endpoints; may break)
+enabled = true
+session_file = "./secrets/reverso_session.json"
+profile_dir = "./data/reverso-profile"   # persistent Chrome profile used for sign-in (git-ignored)
 
 [lang]
 native = "ru"

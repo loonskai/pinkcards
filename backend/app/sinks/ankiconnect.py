@@ -7,6 +7,7 @@ import httpx
 
 from ..config import Settings
 from ..generator.validate import validate_cloze_text
+from ..user_settings import UserSettings
 from .base import PushResult, Sink
 
 
@@ -15,10 +16,15 @@ class AnkiConnectError(Exception):
 
 
 class AnkiConnect(Sink):
-    def __init__(self, settings: Settings, client: httpx.Client | None = None):
+    def __init__(self, settings: Settings, client: httpx.Client | None = None,
+                 user_settings: UserSettings | None = None):
         self.s = settings
+        self.us = user_settings or UserSettings(settings)
         self.url = settings.anki.connect_url
         self.client = client or httpx.Client(timeout=30)
+
+    def deck_names(self) -> list[str]:
+        return sorted(self.invoke("deckNames"))
 
     def invoke(self, action: str, **params):
         try:
@@ -55,7 +61,7 @@ class AnkiConnect(Sink):
                             "(e.g. 'Cloze RU') in Anki and update anki.note_type in config.toml")
                 problems.append(f"note type {a.note_type!r} fields {fields} != expected {a.expected_fields}{hint}")
         decks = set(self.invoke("deckNames"))
-        for lang, deck in a.decks.items():
+        for lang, deck in self.us.decks().items():
             if deck not in decks:
                 problems.append(f"deck {deck!r} ({lang}) does not exist")
         return problems
@@ -107,15 +113,18 @@ class AnkiConnect(Sink):
 
     def _fields(self, c: dict) -> dict:
         return {"Text": c["text"], "Expression": c["expression"], "Translation": c["translation"],
-                "Picture": "", "HINT": c.get("hint") or "", "NOTE": c.get("note") or "",
+                "HINT": c.get("hint") or "", "NOTE": c.get("note") or "",
                 "Audio": f"[sound:{c['audio_file']}]" if c.get("audio_file") else ""}
 
-    def push(self, cards: list[dict]) -> list[PushResult]:
+    def push(self, cards: list[dict], on_progress=None) -> list[PushResult]:
         problems = self.check()
         if problems:
             raise AnkiConnectError("; ".join(problems))
         out: list[PushResult] = []
-        for c in cards:  # one addNote per card: addNotes hides per-item errors
+        total = len(cards)
+        for idx, c in enumerate(cards):  # one addNote per card: addNotes hides per-item errors
+            if on_progress:
+                on_progress(idx, total, c)
             errs = validate_cloze_text(c["text"])
             if errs:
                 out.append(PushResult(c["id"], False, error="invalid cloze: " + "; ".join(errs)))
@@ -133,4 +142,6 @@ class AnkiConnect(Sink):
                 out.append(PushResult(c["id"], True, anki_note_id=nid))
             except (AnkiConnectError, OSError) as e:
                 out.append(PushResult(c["id"], False, error=str(e)))
+            if on_progress:
+                on_progress(idx + 1, total, c)
         return out

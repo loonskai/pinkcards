@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+
 from .base import GenerationRequest
 
 DETAILS_RULES = """  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on ("parts" like "que + il"). Empty list if there are none.
@@ -7,7 +9,9 @@ DETAILS_RULES = """  * contractions: EVERY merged or elided form in the sentence
   * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like "se rendre compte de"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.
   * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low)."""
 
-SYSTEM_V1 = """You create ONE Anki cloze flashcard for a Russian-speaking learner of Polish, French or English.
+DETAILS_RULES_PLACEHOLDER = "{details_rules}"
+
+DEFAULT_CARD_PROMPT = """You create ONE Anki cloze flashcard for a Russian-speaking learner of Polish, French or English.
 
 Rules:
 - LANGUAGE: detect it from the expression plus the source metadata, unless a fixed language is given (then do NOT detect; use it, confidence "high"). A word can exist in several languages (e.g. "pain"): use the book's language as evidence and lower the confidence when ambiguous. Use ISO 639-1 codes.
@@ -21,19 +25,39 @@ Rules:
 - HINT: empty unless another common target-language synonym would also fit the Russian prompt; then "не <synonym>".
 - meaning_gloss_ru: short Russian gloss of the chosen meaning.
 - DETAILS: learning notes about the sentence, written to the `details` object. Produce it ONLY if the card's language is in the "details enabled for" list given in the user message; otherwise `details` is null. All explanations are in Russian; target-language terms, forms and examples stay in the target language.
-""" + DETAILS_RULES + """
+{details_rules}
 Return JSON matching the schema only."""
 
-
-SYSTEM_V2 = SYSTEM_V1  # v2 = v1 + DETAILS rules (kept in one text; details are gated per language in the user prompt)
-
-DETAILS_SYSTEM = """You write learning notes (the `details` object) for ONE existing Anki cloze sentence, for a Russian-speaking learner. Do NOT change or rewrite the sentence; only annotate it.
+DEFAULT_DETAILS_PROMPT = """You write learning notes (the `details` object) for ONE existing Anki cloze sentence, for a Russian-speaking learner. Do NOT change or rewrite the sentence; only annotate it.
 
 Rules:
 - All explanations are in Russian; target-language terms, forms and examples stay in the target language.
 - The sentence is given with the cloze either filled in or marked; the clozed item is the "form used".
-""" + DETAILS_RULES + """
+{details_rules}
 Return JSON matching the schema only."""
+
+
+def render_prompt(template: str, details_rules: str) -> str:
+    """Substitute `{details_rules}` in `template`; if omitted by the user, append the rules block."""
+    if DETAILS_RULES_PLACEHOLDER in template:
+        return template.replace(DETAILS_RULES_PLACEHOLDER, details_rules)
+    return template.rstrip("\n") + "\n" + details_rules
+
+
+def prompt_hash(card_system: str, details_system: str) -> str:
+    """Short stable hash of the effective system prompts (stored in cards.prompt_version)."""
+    h = hashlib.sha256()
+    h.update(card_system.encode("utf-8"))
+    h.update(b"\x00")
+    h.update(details_system.encode("utf-8"))
+    return h.hexdigest()[:8]
+
+
+SYSTEM_V1 = render_prompt(DEFAULT_CARD_PROMPT, DETAILS_RULES)
+
+SYSTEM_V2 = SYSTEM_V1  # v2 = v1 + DETAILS rules (kept in one text; details are gated per language in the user prompt)
+
+DETAILS_SYSTEM = render_prompt(DEFAULT_DETAILS_PROMPT, DETAILS_RULES)
 
 
 def details_enabled_line(langs: list[str]) -> str:

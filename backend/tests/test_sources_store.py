@@ -154,3 +154,15 @@ def test_gsheets_fetch_error_is_readable(settings):
     _key(settings)
     with pytest.raises(SheetsAccessError, match="as Viewer"):
         GsheetsSource(settings, lambda: _FakeSheets({"SHEETPL": 403})).fetch()
+
+
+def test_zotero_health_messages(settings):
+    def mk(handler):
+        return ZoteroSource(settings, httpx.Client(transport=httpx.MockTransport(handler)))
+    assert mk(lambda r: httpx.Response(200, json=[])).health() == (True, "ok")
+    ok, msg = mk(lambda r: httpx.Response(403, text="Local API is not enabled")).health()
+    assert not ok and "Allow other applications" in msg
+    assert mk(lambda r: httpx.Response(500, text="x")).health() == (False, "HTTP 500")
+    def boom(r): raise httpx.ConnectError("refused")
+    ok, msg = mk(boom).health()
+    assert not ok and "not reachable" in msg

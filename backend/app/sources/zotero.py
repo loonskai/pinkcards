@@ -18,7 +18,12 @@ class ZoteroSource(SourceAdapter):
     def health(self) -> tuple[bool, str]:
         try:
             r = self.client.get(f"{self.base}/items", params={"limit": 1})
-            return (r.status_code == 200, "ok" if r.status_code == 200 else f"HTTP {r.status_code}")
+            if r.status_code == 200:
+                return True, "ok"
+            if r.status_code == 403 and "not enabled" in r.text.lower():
+                return False, ("Zotero is running but its local API is off: Zotero → Settings → Advanced → tick "
+                               "\"Allow other applications on this computer to communicate with Zotero\"")
+            return False, f"HTTP {r.status_code}"
         except httpx.HTTPError as e:
             return False, "Zotero not reachable (is it running with the local API enabled?)"
 

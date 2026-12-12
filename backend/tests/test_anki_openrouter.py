@@ -61,7 +61,7 @@ def test_5xx_retried(settings):
 
 class FakeAnki:
     def __init__(self, fields=None, decks=("Polish", "French", "English")):
-        self.fields = fields or ["Text", "Expression", "Translation", "Picture", "HINT", "NOTE", "Audio"]
+        self.fields = fields or ["Text", "Expression", "Translation", "HINT", "NOTE", "Audio"]
         self.decks, self.added = decks, []
     def handler(self, req):
         b = json.loads(req.content); a = b["action"]; p = b["params"]
@@ -91,7 +91,7 @@ def test_push_blocked_on_mismatch_and_validates_cloze(settings):
             "hint": "", "note": "n", "deck": "Polish", "tags": ["auto"]}
     res = _anki(settings, fake).push([card, {**card, "id": 2, "text": "{{c2::x}}"}])
     assert res[0].ok and res[0].anki_note_id == 123 and not res[1].ok
-    assert len(fake.added) == 1 and fake.added[0]["fields"]["Picture"] == ""
+    assert len(fake.added) == 1 and "Picture" not in fake.added[0]["fields"]
 
 
 def test_find_query_escaping():

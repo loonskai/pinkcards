@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -52,14 +53,16 @@ def _row(r: sqlite3.Row | None) -> dict | None:
 class Store:
     def __init__(self, conn: sqlite3.Connection):
         self.conn = conn
+        self._lock = threading.RLock()
 
     # ---- events ----
     def log(self, entity: str, entity_id: Any, event: str, old: Any = None, new: Any = None, detail: str | None = None):
-        self.conn.execute(
-            "INSERT INTO events(at,entity,entity_id,event,old,new,detail) VALUES (?,?,?,?,?,?,?)",
-            (now(), entity, str(entity_id), event, None if old is None else str(old),
-             None if new is None else str(new), detail),
-        )
+        with self._lock:
+            self.conn.execute(
+                "INSERT INTO events(at,entity,entity_id,event,old,new,detail) VALUES (?,?,?,?,?,?,?)",
+                (now(), entity, str(entity_id), event, None if old is None else str(old),
+                 None if new is None else str(new), detail),
+            )
 
     # ---- sync state ----
     def get_sync_state(self, source: str) -> dict:
@@ -138,34 +141,36 @@ class Store:
     _AUDIO_COLS = {"audio_file", "audio_text_hash", "audio_model", "audio_voice", "audio_error", "audio_at"}
 
     def insert_card(self, **f) -> int:
-        for k in _JSON_COLS & f.keys():
-            if f[k] is not None and not isinstance(f[k], str):
-                f[k] = json.dumps(f[k], ensure_ascii=False)
-        cols = [c for c in self._CARD_COLS if c in f]
-        ts = now()
-        cur = self.conn.execute(
-            f"INSERT INTO cards({','.join(cols)},created_at,updated_at) VALUES ({','.join('?' * len(cols))},?,?)",
-            [f[c] for c in cols] + [ts, ts],
-        )
-        self.log("card", cur.lastrowid, "created", new=f.get("status", "generated"))
-        self.conn.commit()
-        return cur.lastrowid
+        with self._lock:
+            for k in _JSON_COLS & f.keys():
+                if f[k] is not None and not isinstance(f[k], str):
+                    f[k] = json.dumps(f[k], ensure_ascii=False)
+            cols = [c for c in self._CARD_COLS if c in f]
+            ts = now()
+            cur = self.conn.execute(
+                f"INSERT INTO cards({','.join(cols)},created_at,updated_at) VALUES ({','.join('?' * len(cols))},?,?)",
+                [f[c] for c in cols] + [ts, ts],
+            )
+            self.log("card", cur.lastrowid, "created", new=f.get("status", "generated"))
+            self.conn.commit()
+            return cur.lastrowid
 
     def update_card(self, id: int, **f) -> None:
-        for k in _JSON_COLS & f.keys():
-            if f[k] is not None and not isinstance(f[k], str):
-                f[k] = json.dumps(f[k], ensure_ascii=False)
-        bad = set(f) - set(self._CARD_COLS)
-        if bad:
-            raise ValueError(f"unknown card fields: {bad}")
-        old = self.conn.execute("SELECT status FROM cards WHERE id=?", (id,)).fetchone()
-        sets = ",".join(f"{k}=?" for k in f)
-        self.conn.execute(f"UPDATE cards SET {sets}, updated_at=? WHERE id=?", [*f.values(), now(), id])
-        if "status" in f and old and old[0] != f["status"]:
-            self.log("card", id, "status", old[0], f["status"], f.get("error"))
-        elif f.keys() - {"status", "error", "anki_note_id"} - self._AUDIO_COLS:
-            self.log("card", id, "edited", detail=",".join(sorted(f)))
-        self.conn.commit()
+        with self._lock:
+            for k in _JSON_COLS & f.keys():
+                if f[k] is not None and not isinstance(f[k], str):
+                    f[k] = json.dumps(f[k], ensure_ascii=False)
+            bad = set(f) - set(self._CARD_COLS)
+            if bad:
+                raise ValueError(f"unknown card fields: {bad}")
+            old = self.conn.execute("SELECT status FROM cards WHERE id=?", (id,)).fetchone()
+            sets = ",".join(f"{k}=?" for k in f)
+            self.conn.execute(f"UPDATE cards SET {sets}, updated_at=? WHERE id=?", [*f.values(), now(), id])
+            if "status" in f and old and old[0] != f["status"]:
+                self.log("card", id, "status", old[0], f["status"], f.get("error"))
+            elif f.keys() - {"status", "error", "anki_note_id"} - self._AUDIO_COLS:
+                self.log("card", id, "edited", detail=",".join(sorted(f)))
+            self.conn.commit()
 
     def get_card(self, id: int) -> dict | None:
         return _row(self.conn.execute("SELECT * FROM cards WHERE id=?", (id,)).fetchone())
@@ -199,3 +204,41 @@ class Store:
             (language,)).fetchall()
         key = normalize(expression)
         return any(normalize(r["expression"]) == key and r["id"] != exclude_card for r in rows)
+
+    def update_unsent_deck(self, language: str, deck: str | None) -> int:
+        """Update deck for cards not yet in Anki (generated, approved, failed). Sent/exported are untouched."""
+        cur = self.conn.execute(
+            "UPDATE cards SET deck=?, updated_at=? WHERE language=? AND status IN ('generated','approved','failed')",
+            (deck, now(), language),
+        )
+        self.conn.commit()
+        return cur.rowcount
+
+    # ---- user settings (ADR 0001) ----
+    def get_settings(self) -> dict[str, Any]:
+        rows = self.conn.execute("SELECT key, value FROM settings").fetchall()
+        return {r["key"]: json.loads(r["value"]) for r in rows}
+
+    def get_setting(self, key: str) -> tuple[bool, Any]:
+        r = self.conn.execute("SELECT value FROM settings WHERE key=?", (key,)).fetchone()
+        return (True, json.loads(r["value"])) if r else (False, None)
+
+    def set_setting(self, key: str, value: Any) -> None:
+        found, old = self.get_setting(key)
+        encoded = json.dumps(value, ensure_ascii=False)
+        self.conn.execute(
+            "INSERT INTO settings(key,value,updated_at) VALUES (?,?,?) "
+            "ON CONFLICT(key) DO UPDATE SET value=excluded.value, updated_at=excluded.updated_at",
+            (key, encoded, now()),
+        )
+        self.log("setting", key, "updated", old=json.dumps(old, ensure_ascii=False) if found else None, new=encoded)
+        self.conn.commit()
+
+    def delete_setting(self, key: str) -> bool:
+        found, old = self.get_setting(key)
+        if not found:
+            return False
+        self.conn.execute("DELETE FROM settings WHERE key=?", (key,))
+        self.log("setting", key, "reset", old=json.dumps(old, ensure_ascii=False), new=None)
+        self.conn.commit()
+        return True
