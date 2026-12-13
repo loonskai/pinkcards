@@ -13,3 +13,4 @@ dist/
 *.db
 *.apkg
 data/audio/
+target/

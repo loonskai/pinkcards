@@ -1,0 +1,274 @@
+[
+ {
+  "expression": "manger",
+  "is_base_form": false,
+  "grammar": {
+   "gender": null,
+   "article": null,
+   "aspect_pair": null
+  },
+  "source": "readwise",
+  "book_title": "L'Étranger",
+  "author": "Albert Camus",
+  "language": "fr",
+  "details": null,
+  "note": "Base form: manger<br><div class=\"pc-source\">L'Étranger — Albert Camus · Kindle</div>"
+ },
+ {
+  "expression": "pain",
+  "is_base_form": true,
+  "grammar": {
+   "gender": "m",
+   "article": "le",
+   "aspect_pair": null
+  },
+  "source": "readwise",
+  "book_title": "Book",
+  "author": null,
+  "language": "fr",
+  "details": null,
+  "note": "Base form: le pain<br><div class=\"pc-source\">Book · Kindle</div>"
+ },
+ {
+  "expression": "homme",
+  "is_base_form": false,
+  "grammar": {
+   "gender": "m",
+   "article": "l'",
+   "aspect_pair": null
+  },
+  "source": "zotero",
+  "book_title": null,
+  "author": null,
+  "language": "fr",
+  "details": null,
+  "note": "Base form: l'homme (m.)<br><div class=\"pc-source\">Zotero</div>"
+ },
+ {
+  "expression": "eau",
+  "is_base_form": true,
+  "grammar": {
+   "gender": "f",
+   "article": "l'"
+  },
+  "source": "zotero",
+  "book_title": "Paper",
+  "author": "Smith, J",
+  "language": "fr",
+  "details": {
+   "contractions": [
+    {
+     "form": "qu'il",
+     "parts": "que + il"
+    },
+    {
+     "form": "du",
+     "parts": "de + le"
+    },
+    {
+     "form": " ",
+     "parts": "skip"
+    }
+   ],
+   "words": [
+    {
+     "form": "faut",
+     "base": "falloir",
+     "note_ru": "безличный"
+    },
+    {
+     "form": "problème",
+     "base": "problème",
+     "note_ru": "m."
+    },
+    {
+     "form": "Été",
+     "base": "été",
+     "note_ru": ""
+    },
+    {
+     "form": "",
+     "base": "seul",
+     "note_ru": "<b>x</b>"
+    },
+    {
+     "form": "STRASSE",
+     "base": "straße",
+     "note_ru": ""
+    },
+    {
+     "form": "",
+     "base": "",
+     "note_ru": "ignored"
+    }
+   ],
+   "construction": {
+    "explanation_ru": "после «il faut que» — subjonctif & <présent>."
+   },
+   "etymology": {
+    "text_ru": "rendre ← лат. reddere",
+    "confidence": "high"
+   }
+  },
+  "note": "Base form: l'eau (f.)<div class=\"pc-details\"><span class=\"pc-label\">Слияния:</span> qu'il = que + il · du = de + le<br><span class=\"pc-label\">Формы:</span> faut → falloir (безличный) · problème (m.) · été · seul (&lt;b&gt;x&lt;/b&gt;) · straße<br><span class=\"pc-label\">Грамматика:</span> после «il faut que» — subjonctif &amp; &lt;présent&gt;.<br><span class=\"pc-label\">Этимология:</span> rendre ← лат. reddere</div><div class=\"pc-source\">Paper — Smith, J · Zotero</div>"
+ },
+ {
+  "expression": "osiągnąć cel",
+  "is_base_form": false,
+  "grammar": {
+   "gender": null,
+   "article": null,
+   "aspect_pair": "osiągać / osiągnąć"
+  },
+  "source": "gsheets",
+  "book_title": null,
+  "author": null,
+  "language": "pl",
+  "details": null,
+  "note": "Base form: osiągać / osiągnąć cel<br><div class=\"pc-source\">Notes</div>"
+ },
+ {
+  "expression": "skakać",
+  "is_base_form": false,
+  "grammar": {
+   "aspect_pair": "  skakać / skoczyć "
+  },
+  "source": "readwise",
+  "book_title": null,
+  "author": "Prus",
+  "language": "pl",
+  "details": null,
+  "note": "Base form: skakać / skoczyć<br><div class=\"pc-source\">Prus · Kindle</div>"
+ },
+ {
+  "expression": "dom",
+  "is_base_form": false,
+  "grammar": {
+   "gender": "m"
+  },
+  "source": "gsheets",
+  "book_title": null,
+  "author": null,
+  "language": "pl",
+  "details": {
+   "contractions": [],
+   "words": [],
+   "construction": null,
+   "etymology": null
+  },
+  "note": "Base form: dom (m.)<br><div class=\"pc-source\">Notes</div>"
+ },
+ {
+  "expression": "manger",
+  "is_base_form": true,
+  "grammar": null,
+  "source": "readwise",
+  "book_title": "",
+  "author": "",
+  "language": "fr",
+  "details": null,
+  "note": "<div class=\"pc-source\">Kindle</div>"
+ },
+ {
+  "expression": "manger",
+  "is_base_form": true,
+  "grammar": null,
+  "source": "gsheets",
+  "book_title": null,
+  "author": null,
+  "language": "fr",
+  "details": {
+   "etymology": {
+    "text_ru": "manducare",
+    "confidence": "medium"
+   }
+  },
+  "note": "<div class=\"pc-details\"><span class=\"pc-label\">Этимология:</span> manducare (?)</div><div class=\"pc-source\">Notes</div>"
+ },
+ {
+  "expression": "manger",
+  "is_base_form": true,
+  "grammar": null,
+  "source": "other",
+  "book_title": null,
+  "author": null,
+  "language": "fr",
+  "details": {
+   "etymology": {
+    "text_ru": "manducare",
+    "confidence": "low"
+   },
+   "construction": {
+    "explanation_ru": "  "
+   }
+  },
+  "note": "<div class=\"pc-source\">Zotero</div>"
+ },
+ {
+  "expression": "la",
+  "is_base_form": false,
+  "grammar": {
+   "article": "la"
+  },
+  "source": "readwise",
+  "book_title": "T",
+  "author": "A",
+  "language": "fr",
+  "details": {
+   "contractions": [
+    {
+     "form": "qu'il",
+     "parts": "que + il"
+    },
+    {
+     "form": "du",
+     "parts": "de + le"
+    },
+    {
+     "form": " ",
+     "parts": "skip"
+    }
+   ],
+   "words": [
+    {
+     "form": "faut",
+     "base": "falloir",
+     "note_ru": "безличный"
+    },
+    {
+     "form": "problème",
+     "base": "problème",
+     "note_ru": "m."
+    },
+    {
+     "form": "Été",
+     "base": "été",
+     "note_ru": ""
+    },
+    {
+     "form": "",
+     "base": "seul",
+     "note_ru": "<b>x</b>"
+    },
+    {
+     "form": "STRASSE",
+     "base": "straße",
+     "note_ru": ""
+    },
+    {
+     "form": "",
+     "base": "",
+     "note_ru": "ignored"
+    }
+   ],
+   "construction": {
+    "explanation_ru": "после «il faut que» — subjonctif & <présent>."
+   },
+   "etymology": {
+    "text_ru": "rendre ← лат. reddere",
+    "confidence": "high"
+   }
+  },
+  "note": "Base form: la la<div class=\"pc-details\"><span class=\"pc-label\">Слияния:</span> qu'il = que + il · du = de + le<br><span class=\"pc-label\">Формы:</span> faut → falloir (безличный) · problème (m.) · été · seul (&lt;b&gt;x&lt;/b&gt;) · straße<br><span class=\"pc-label\">Грамматика:</span> после «il faut que» — subjonctif &amp; &lt;présent&gt;.<br><span class=\"pc-label\">Этимология:</span> rendre ← лат. reddere</div><div class=\"pc-source\">T — A · Kindle</div>"
+ }
+]

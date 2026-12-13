@@ -1,0 +1,62 @@
+{
+ "guids": [
+  {
+   "text": "Il {{c1::mange}} du pain.",
+   "expression": "manger",
+   "guid": "k17@N7^p$N"
+  },
+  {
+   "text": "{{c1::Zjadłem}} obiad",
+   "expression": "zjeść",
+   "guid": "s-_EttX&>Z"
+  },
+  {
+   "text": "Я {{c1::знаю}}",
+   "expression": "знать",
+   "guid": "z`G/_?uLH]"
+  },
+  {
+   "text": "",
+   "expression": "",
+   "guid": "z+VBQ9+v.E"
+  },
+  {
+   "text": "a__b",
+   "expression": "c",
+   "guid": "xEWY5:a/2E"
+  }
+ ],
+ "deck_ids": [
+  {
+   "name": "Polish",
+   "id": 3490814052,
+   "check": 3490814052
+  },
+  {
+   "name": "French",
+   "id": 1144561514,
+   "check": 1144561514
+  },
+  {
+   "name": "English 2",
+   "id": 433309697,
+   "check": 433309697
+  },
+  {
+   "name": "Français::Vocab",
+   "id": 3108918290,
+   "check": 3108918290
+  },
+  {
+   "name": "Русский",
+   "id": 1429732494,
+   "check": 1429732494
+  },
+  {
+   "name": "",
+   "id": 3661210606,
+   "check": 3661210606
+  }
+ ],
+ "model_id": 1660407719467
+}

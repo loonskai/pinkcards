@@ -12,7 +12,8 @@ Readwise / Zotero / Google Sheets → SQLite store → generator (OpenRouter) �
 
 | Tool | Needed for |
 |---|---|
-| [uv](https://docs.astral.sh/uv/) | Python backend (Python ≥ 3.11) |
+| [Rust](https://rustup.rs/) (stable, edition 2024) + cargo | Backend (`server/`, binary `anki-cloze`) |
+| [uv](https://docs.astral.sh/uv/) | Legacy Python backend (`backend/`), only until it is removed |
 | Node.js ≥ 18 + npm | UI and the `npm run dev` launcher |
 | Zotero 7+ (desktop, running) | Zotero source |
 | Anki (desktop, running) + [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on | Push to Anki |
@@ -20,11 +21,15 @@ Readwise / Zotero / Google Sheets → SQLite store → generator (OpenRouter) �
 ## Quick start
 
 ```bash
-npm run install:all        # root deps + ui deps + `uv sync`
+npm run install:all:rust   # root deps + ui deps + `cargo build`
 cp .env.example .env       # then fill in the two keys below
-npm run dev                # backend on :8000, UI on http://localhost:5173
-npm test                   # backend tests
+npm run dev:rust           # backend (`anki-cloze serve`) on :8000, UI on http://localhost:5173
+npm run test:rust            # backend tests (`cargo test`, no network or Anki needed)
 ```
+
+Running the server alone: `cargo run --manifest-path server/Cargo.toml -- serve [--port 8000]`. It reads `config.toml` from the repo root, or the file named by `ANKI_CLOZE_CONFIG`, and `.env` from the same directory.
+
+> Until the Python backend is removed, `npm run dev` / `npm test` / `npm run install:all` still run the old uv-based backend; the `:rust` variants run the Rust one.
 
 `.env` (git-ignored):
 
@@ -47,7 +52,7 @@ Open the UI and look at the status bar at the top. Each service (Readwise, Zoter
 ### 2. Readwise (Kindle)
 
 ```bash
-cd backend && uv run anki-cloze inspect readwise --limit 5
+anki-cloze inspect readwise --limit 5
 ```
 
 Look at how a pink highlight arrives, either as a `tags` entry named "pink" or as a `color` field, and set the filter to match:
@@ -57,12 +62,12 @@ Look at how a pink highlight arrives, either as a `tags` entry named "pink" or a
 pink_filter = "tag:pink"            # or "color:pink", or "tag:pink|color:pink"
 ```
 
-The export pagination field is assumed to be `nextPageCursor`. If `inspect` shows something different, tell me or change `sources/readwise.py`.
+The export pagination field is assumed to be `nextPageCursor`. If `inspect` shows something different, tell me or change `server/src/sources/readwise.rs`.
 
 ### 3. Zotero
 
 1. In Zotero: Settings → Advanced → tick "Allow other applications on this computer to communicate with Zotero". Keep Zotero running.
-2. Words are picked up from **underline** annotations (any color). This is controlled by `annotation_type`; set it to `highlight` to go back to highlights. To also require a specific color, set `color` to its `annotationColor` value (see `uv run anki-cloze inspect zotero`).
+2. Words are picked up from **underline** annotations (any color). This is controlled by `annotation_type`; set it to `highlight` to go back to highlights. To also require a specific color, set `color` to its `annotationColor` value (see `anki-cloze inspect zotero`).
 
 ```toml
 [zotero]
@@ -147,15 +152,15 @@ A language gets audio only if `enabled = true`, `tts.model` is set **and** that 
 
 `GET /api/v1/models?output_modalities=speech` lists 38 speech models. The Google ones (`google/gemini-3.8-flash-tts`, `google/gemini-3.8-flash-lite-tts`, `google/gemini-3.1-flash-tts-preview`) all have the same 30 voices (Zephyr, Puck, Charon, Kore, Fenrir, Leda, …). Their prices per 1M tokens are $0.5 in / $9 out, $0.5 in / $6 out, and $1 in / $20 out.
 
-**Gemini TTS does not return mp3.** `POST /api/v1/audio/speech` with `response_format: "mp3"` gives `400 Gemini TTS only supports response_format="pcm"`, and `wav` is rejected by OpenRouter's schema. With `pcm` you get raw 24 kHz, 16-bit, mono audio (`content-type: audio/pcm;rate=24000;channels=1`). The app asks for `pcm` from `google/*` models and encodes it to mp3 locally with [`lameenc`](https://pypi.org/project/lameenc/) (a pip wheel, no `ffmpeg` needed). Other providers are asked for `mp3` directly.
+**Gemini TTS does not return mp3.** `POST /api/v1/audio/speech` with `response_format: "mp3"` gives `400 Gemini TTS only supports response_format="pcm"`, and `wav` is rejected by OpenRouter's schema. With `pcm` you get raw 24 kHz, 16-bit, mono audio (`content-type: audio/pcm;rate=24000;channels=1`). The app asks for `pcm` from `google/*` models and encodes it to mp3 locally (64 kbps) with [`mp3lame-encoder`](https://crates.io/crates/mp3lame-encoder), which bundles LAME, so no `ffmpeg` is needed. **Licence note:** `mp3lame-encoder`/LAME is **LGPL-3.0** and is statically linked into the `anki-cloze` binary; it sits behind one function (`pcm_to_mp3` in `server/src/tts/mp3.rs`) so it can be swapped. Other providers are asked for `mp3` directly.
 
 **Voice instructions (`instructions` parameter).** Verified against the live OpenRouter speech endpoint with `google/gemini-3.8-flash-tts`: passing a separate `instructions` field in the `POST /api/v1/audio/speech` JSON body steers pacing and accent without speaking the instruction itself (e.g. for a 13-word French sentence: baseline 4.7s, slow instruction 12.8s, fast instruction 1.9s; prepending the direction to `input` caused the model to speak it aloud). When a language's voice instruction is non-empty, it is sent via `instructions` and included in the audio hash (`text_hash`), so changing it invalidates cached audio for regeneration while keeping existing empty-instruction audio valid.
 
 ### Picking a voice by ear
 
 ```bash
-cd backend && uv run anki-cloze inspect tts                       # models, voices, format check; samples for the configured voice
-uv run anki-cloze inspect tts --voices Kore,Puck,Leda,Aoede       # one sample per voice per enabled language
+anki-cloze inspect tts                       # models, voices, format check; samples for the configured voice
+anki-cloze inspect tts --voices Kore,Puck,Leda,Aoede       # one sample per voice per enabled language
 ```
 
 Samples land in `data/audio/_samples/` (`fr_<model>_<voice>.mp3`). Listen, then put your pick in `tts.languages.fr.voice`. Each run makes a few small paid requests.
@@ -191,7 +196,7 @@ Base form: se rendre compte (de qch)
 Notes                                   ← source line, always last
 ```
 
-- The notes are generated in the **same LLM call as the card, at Sync** (`generator.prompt_version = "v2"`). Only languages with details enabled are asked for them, and the code drops them for any other language even if the model returns them. The HTML is built in code (`generator/note.py`). All LLM text is escaped.
+- The notes are generated in the **same LLM call as the card, at Sync** (`generator.prompt_version = "v2"`). Only languages with details enabled are asked for them, and the code drops them for any other language even if the model returns them. The HTML is built in code (`server/src/generator/note.rs`). All LLM text is escaped.
 - **Etymology comes from the LLM only. It is not verified against any dictionary.** The model reports its confidence. `low` or "not sure" means the line is dropped, and `medium` is shown with a trailing **(?)**. Treat it as a hint.
 - If you **edit the sentence** (`text`) of a card, its notes are marked **stale** (a badge in the UI) but are not rebuilt automatically. Editing only the base form or grammar keeps them. Approving a stale card regenerates its notes first, so stale notes never reach Anki.
 - **Regenerate notes** (button on generated, approved, failed and sent cards) re-asks the LLM for just the notes about the unchanged sentence, rebuilds `NOTE`, and doesn't reset approval. For a card that is **already in Anki**, it also overwrites that note's `NOTE` field through AnkiConnect (`updateNoteFields`) and tells you whether that worked. This replaces any manual edits you made to `NOTE` in Anki. Existing cards are not touched until you click it.
@@ -241,20 +246,23 @@ Tags added to every note: `auto`, `src::kindle|zotero|sheets`, and `book::<title
 
 ## CLI
 
-Run from `backend/`:
+Build once (`cargo build --release --manifest-path server/Cargo.toml`, binary at `server/target/release/anki-cloze`) or prefix commands with `cargo run --manifest-path server/Cargo.toml --`:
 
 ```bash
-uv run anki-cloze inspect readwise|zotero|sheets [--limit 10] [--save file.json]
-uv run anki-cloze inspect tts [--voices Kore,Puck]   # speech models, format check, voice samples
-uv run anki-cloze backup
-uv run anki-cloze restore <backup-file>     # backs up the current DB first
+anki-cloze serve [--host 127.0.0.1] [--port 8000]   # HTTP API for the UI
+anki-cloze inspect readwise|zotero|sheets [--limit 10] [--save file.json]
+anki-cloze inspect tts [--voices Kore,Puck]   # speech models, format check, voice samples
+anki-cloze backup
+anki-cloze restore <backup-file>     # backs up the current DB first
 ```
 
-`inspect` prints raw, unfiltered items. Sanitize anything you save before committing it as a test fixture under `backend/tests/fixtures/`.
+`inspect` prints raw, unfiltered items. Sanitize anything you save before committing it as a test fixture under `server/tests/`.
+
+The Reverso source (cookie login, the `reverso-connect` / `reverso-cookie` commands, `inspect reverso`) and its Playwright dependency were not carried over to the Rust backend. A leftover `[reverso]` section in `config.toml` is ignored.
 
 ## Backups
 
-The database (`data/anki-cloze.db`) is backed up automatically before every Sync, Push and export, using SQLite's online backup API. The last 20 are kept in `store.backup_dir`. Point that at a synced or off-device folder. Your cards live in Anki, so losing the database loses review state and duplicate history, not cards.
+The database (`data/anki-cloze.db`) is backed up automatically before every Sync, Push and export, as a consistent SQLite snapshot (`VACUUM INTO`). The last 20 are kept in `store.backup_dir`. Point that at a synced or off-device folder. Your cards live in Anki, so losing the database loses review state and duplicate history, not cards.
 
 ## Configuration reference
 
@@ -280,4 +288,4 @@ The database (`data/anki-cloze.db`) is backed up automatically before every Sync
 
 ## Extending
 
-Sources (`sources/base.py`), the generator (`generator/base.py`) and sinks (`sinks/base.py`) are separate interfaces, so a new source, LLM provider or output doesn't touch the other layers. The `NOTE` wording lives only in `generator/note.py`.
+Sources (`server/src/sources/`), the generator (`Generator` trait, `server/src/generator/`) and sinks (`server/src/sinks/`) are separate interfaces, so a new source, LLM provider or output doesn't touch the other layers. The `NOTE` wording lives only in `server/src/generator/note.rs`. See [ADR 0004](docs/adr/0004-backend-in-rust-axum.md) for the Rust port and its library choices.

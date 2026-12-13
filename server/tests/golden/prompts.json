@@ -1,0 +1,198 @@
+{
+ "details_rules": "  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low).",
+ "default_card_prompt": "You create ONE Anki cloze flashcard for a Russian-speaking learner of Polish, French or English.\n\nRules:\n- LANGUAGE: detect it from the expression plus the source metadata, unless a fixed language is given (then do NOT detect; use it, confidence \"high\"). A word can exist in several languages (e.g. \"pain\"): use the book's language as evidence and lower the confidence when ambiguous. Use ISO 639-1 codes.\n- MEANING: choose the most likely meaning given the source and any instruction. Produce exactly one card.\n- FORM: PREFER A NON-BASE FORM (another case, number, person, tense, mood) whenever it reads naturally. Use the base form only if it is the natural choice. Never use a form from the excluded-forms list.\n- SENTENCE: short, natural, everyday, in the target language, with enough context to pin down the meaning AND make the required form inferable from the Russian translation (the learner types the answer, so it must be fair).\n- CLOZE: only {{c1::...}}. Wrap the exact form as it appears in the sentence. For split expressions (ne ... jamais, put it off, Polish \"się\") every part gets c1 separately. `form_used` is the cloze content (parts joined by a space).\n- EXPRESSION: the dictionary/base form (infinitive, nominative singular, fixed phrase), keeping any fixed object (e.g. \"osiągnąć cel\").\n- TRANSLATION: natural Russian (not word-for-word), with the equivalent of the clozed item wrapped in <b>...</b>.\n- GRAMMAR: gender (m/f/n) and, for French nouns, article (le/la/l'); for Polish verbs, aspect_pair as \"imperfective / perfective\" (e.g. \"skakać / skoczyć\"); otherwise null.\n- HINT: empty unless another common target-language synonym would also fit the Russian prompt; then \"не <synonym>\".\n- meaning_gloss_ru: short Russian gloss of the chosen meaning.\n- DETAILS: learning notes about the sentence, written to the `details` object. Produce it ONLY if the card's language is in the \"details enabled for\" list given in the user message; otherwise `details` is null. All explanations are in Russian; target-language terms, forms and examples stay in the target language.\n{details_rules}\nReturn JSON matching the schema only.",
+ "default_details_prompt": "You write learning notes (the `details` object) for ONE existing Anki cloze sentence, for a Russian-speaking learner. Do NOT change or rewrite the sentence; only annotate it.\n\nRules:\n- All explanations are in Russian; target-language terms, forms and examples stay in the target language.\n- The sentence is given with the cloze either filled in or marked; the clozed item is the \"form used\".\n{details_rules}\nReturn JSON matching the schema only.",
+ "card_system": "You create ONE Anki cloze flashcard for a Russian-speaking learner of Polish, French or English.\n\nRules:\n- LANGUAGE: detect it from the expression plus the source metadata, unless a fixed language is given (then do NOT detect; use it, confidence \"high\"). A word can exist in several languages (e.g. \"pain\"): use the book's language as evidence and lower the confidence when ambiguous. Use ISO 639-1 codes.\n- MEANING: choose the most likely meaning given the source and any instruction. Produce exactly one card.\n- FORM: PREFER A NON-BASE FORM (another case, number, person, tense, mood) whenever it reads naturally. Use the base form only if it is the natural choice. Never use a form from the excluded-forms list.\n- SENTENCE: short, natural, everyday, in the target language, with enough context to pin down the meaning AND make the required form inferable from the Russian translation (the learner types the answer, so it must be fair).\n- CLOZE: only {{c1::...}}. Wrap the exact form as it appears in the sentence. For split expressions (ne ... jamais, put it off, Polish \"się\") every part gets c1 separately. `form_used` is the cloze content (parts joined by a space).\n- EXPRESSION: the dictionary/base form (infinitive, nominative singular, fixed phrase), keeping any fixed object (e.g. \"osiągnąć cel\").\n- TRANSLATION: natural Russian (not word-for-word), with the equivalent of the clozed item wrapped in <b>...</b>.\n- GRAMMAR: gender (m/f/n) and, for French nouns, article (le/la/l'); for Polish verbs, aspect_pair as \"imperfective / perfective\" (e.g. \"skakać / skoczyć\"); otherwise null.\n- HINT: empty unless another common target-language synonym would also fit the Russian prompt; then \"не <synonym>\".\n- meaning_gloss_ru: short Russian gloss of the chosen meaning.\n- DETAILS: learning notes about the sentence, written to the `details` object. Produce it ONLY if the card's language is in the \"details enabled for\" list given in the user message; otherwise `details` is null. All explanations are in Russian; target-language terms, forms and examples stay in the target language.\n  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low).\nReturn JSON matching the schema only.",
+ "details_system": "You write learning notes (the `details` object) for ONE existing Anki cloze sentence, for a Russian-speaking learner. Do NOT change or rewrite the sentence; only annotate it.\n\nRules:\n- All explanations are in Russian; target-language terms, forms and examples stay in the target language.\n- The sentence is given with the cloze either filled in or marked; the clozed item is the \"form used\".\n  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low).\nReturn JSON matching the schema only.",
+ "default_prompt_hash": "c12fd13b",
+ "render": [
+  {
+   "template": "Custom card prompt {details_rules} end",
+   "rules": "My rules",
+   "out": "Custom card prompt My rules end"
+  },
+  {
+   "template": "Card prompt without placeholder\n\n",
+   "rules": "Rules A\nRules B",
+   "out": "Card prompt without placeholder\nRules A\nRules B"
+  },
+  {
+   "template": "Мой промпт",
+   "rules": "  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low).",
+   "out": "Мой промпт\n  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low)."
+  }
+ ],
+ "hash": [
+  {
+   "card": "",
+   "details": "",
+   "hash": "6e340b9c"
+  },
+  {
+   "card": "a",
+   "details": "b",
+   "hash": "59b271ae"
+  },
+  {
+   "card": "Привет",
+   "details": "мир",
+   "hash": "01957173"
+  },
+  {
+   "card": "You create ONE Anki cloze flashcard for a Russian-speaking learner of Polish, French or English.\n\nRules:\n- LANGUAGE: detect it from the expression plus the source metadata, unless a fixed language is given (then do NOT detect; use it, confidence \"high\"). A word can exist in several languages (e.g. \"pain\"): use the book's language as evidence and lower the confidence when ambiguous. Use ISO 639-1 codes.\n- MEANING: choose the most likely meaning given the source and any instruction. Produce exactly one card.\n- FORM: PREFER A NON-BASE FORM (another case, number, person, tense, mood) whenever it reads naturally. Use the base form only if it is the natural choice. Never use a form from the excluded-forms list.\n- SENTENCE: short, natural, everyday, in the target language, with enough context to pin down the meaning AND make the required form inferable from the Russian translation (the learner types the answer, so it must be fair).\n- CLOZE: only {{c1::...}}. Wrap the exact form as it appears in the sentence. For split expressions (ne ... jamais, put it off, Polish \"się\") every part gets c1 separately. `form_used` is the cloze content (parts joined by a space).\n- EXPRESSION: the dictionary/base form (infinitive, nominative singular, fixed phrase), keeping any fixed object (e.g. \"osiągnąć cel\").\n- TRANSLATION: natural Russian (not word-for-word), with the equivalent of the clozed item wrapped in <b>...</b>.\n- GRAMMAR: gender (m/f/n) and, for French nouns, article (le/la/l'); for Polish verbs, aspect_pair as \"imperfective / perfective\" (e.g. \"skakać / skoczyć\"); otherwise null.\n- HINT: empty unless another common target-language synonym would also fit the Russian prompt; then \"не <synonym>\".\n- meaning_gloss_ru: short Russian gloss of the chosen meaning.\n- DETAILS: learning notes about the sentence, written to the `details` object. Produce it ONLY if the card's language is in the \"details enabled for\" list given in the user message; otherwise `details` is null. All explanations are in Russian; target-language terms, forms and examples stay in the target language.\n  * contractions: EVERY merged or elided form in the sentence, as {form, parts}: au/aux = à + le/les, du/des = de + le/les, j'y, qu'il, l'on, -t-il, and so on (\"parts\" like \"que + il\"). Empty list if there are none.\n  * words: base forms of the NON-TRIVIAL words, as {form, base, note_ru}: at most ~5, only words a B1 learner may not know, or with a notable form, gender or government. Skip basic function words, articles, pronouns, possessives, common adverbs/time words (trop, tard, mon, demain...) and common forms of être/avoir. EXCLUDE every word that is part of the clozed item or the expression (it already has the base-form line). note_ru is shown in parentheses after the word, so it must be SHORT (a few Russian words) or empty, with no parentheses of its own. For nouns note_ru is just the gender, \"m.\" or \"f.\" (shown as \"problème (m.)\"), unless a gloss is really needed; then \"m., gloss\". If the form is already the base form, repeat it in both `form` and `base`.\n  * construction: ONE note on the main grammatical construction around the clozed item (mood or tense choice, agreement, a fixed government like \"se rendre compte de\"), as {explanation_ru}: 1-2 sentences in Russian, keeping French grammar terms in French. null if nothing is notable.\n  * etymology: of the clozed item's base form ONLY. A short chain with glosses in Russian, as {text_ru, confidence}. If you are not confident, return null. NEVER invent intermediate forms. Report the confidence honestly (high/medium/low).\nReturn JSON matching the schema only.",
+   "details": "x",
+   "hash": "baec086d"
+  }
+ ],
+ "user_prompt": [
+  {
+   "request": {
+    "text": "pain",
+    "source": "readwise",
+    "book_title": null,
+    "author": null,
+    "zotero_language": null,
+    "language_hint": null,
+    "instruction": null,
+    "excluded_meanings": [],
+    "excluded_forms": [],
+    "regen_instruction": null,
+    "force_language": null,
+    "lemma": null,
+    "details_languages": null
+   },
+   "out": "Expression/highlight: \"pain\"\nSource kind: readwise"
+  },
+  {
+   "request": {
+    "text": "se rendre compte",
+    "source": "readwise",
+    "book_title": "L'Étranger",
+    "author": "Albert Camus",
+    "zotero_language": null,
+    "language_hint": null,
+    "instruction": null,
+    "excluded_meanings": [],
+    "excluded_forms": [],
+    "regen_instruction": null,
+    "force_language": null,
+    "lemma": null,
+    "details_languages": [
+     "fr"
+    ]
+   },
+   "out": "Expression/highlight: \"se rendre compte\"\nSource kind: readwise\nBook/title: L'Étranger\nAuthor: Albert Camus\nDetails enabled for: [fr]. Produce `details` only if the card's language is one of [fr]; otherwise null."
+  },
+  {
+   "request": {
+    "text": "osiągnąć",
+    "source": "zotero",
+    "book_title": "Lalka",
+    "author": "Bolesław Prus",
+    "zotero_language": "pl-PL",
+    "language_hint": null,
+    "instruction": "the 'achieve' sense",
+    "excluded_meanings": [],
+    "excluded_forms": [],
+    "regen_instruction": null,
+    "force_language": null,
+    "lemma": null,
+    "details_languages": []
+   },
+   "out": "Expression/highlight: \"osiągnąć\"\nSource kind: zotero\nBook/title: Lalka\nAuthor: Bolesław Prus\nZotero language field (evidence): pl-PL\nInstruction from the learner: the 'achieve' sense\nDetails enabled for: []. Produce `details` only if the card's language is one of []; otherwise null."
+  },
+  {
+   "request": {
+    "text": "skakać",
+    "source": "gsheets",
+    "book_title": null,
+    "author": null,
+    "zotero_language": null,
+    "language_hint": "pl",
+    "instruction": "jump",
+    "excluded_meanings": [],
+    "excluded_forms": [
+     "skacze",
+     "skakał"
+    ],
+    "regen_instruction": null,
+    "force_language": null,
+    "lemma": "skakać",
+    "details_languages": [
+     "fr",
+     "pl"
+    ]
+   },
+   "out": "Expression/highlight: \"skakać\"\nSource kind: gsheets\nFIXED language: pl. Do not detect the language; set language_confidence=high.\nInstruction from the learner: jump\nThe lemma (use as \"expression\"): \"skakać\"\nForms ALREADY USED (do not reuse): skacze; skakał\nDetails enabled for: [fr, pl]. Produce `details` only if the card's language is one of [fr, pl]; otherwise null."
+  },
+  {
+   "request": {
+    "text": "pain",
+    "source": "readwise",
+    "book_title": null,
+    "author": null,
+    "zotero_language": null,
+    "language_hint": "fr",
+    "instruction": null,
+    "excluded_meanings": [
+     "хлеб",
+     "боль"
+    ],
+    "excluded_forms": [],
+    "regen_instruction": "Сделай проще",
+    "force_language": "en",
+    "lemma": null,
+    "details_languages": null
+   },
+   "out": "Expression/highlight: \"pain\"\nSource kind: readwise\nFIXED language: en. Do not detect the language; set language_confidence=high.\nMeanings ALREADY USED (choose a different meaning): хлеб; боль\nReviewer's regeneration instruction: Сделай проще"
+  },
+  {
+   "request": {
+    "text": "ёлка   ",
+    "source": "gsheets",
+    "book_title": null,
+    "author": null,
+    "zotero_language": null,
+    "language_hint": "ru",
+    "instruction": null,
+    "excluded_meanings": [
+     "ель"
+    ],
+    "excluded_forms": [
+     "ёлки"
+    ],
+    "regen_instruction": "x",
+    "force_language": null,
+    "lemma": "ёлка",
+    "details_languages": null
+   },
+   "out": "Expression/highlight: \"ёлка   \"\nSource kind: gsheets\nFIXED language: ru. Do not detect the language; set language_confidence=high.\nThe lemma (use as \"expression\"): \"ёлка\"\nMeanings ALREADY USED (choose a different meaning): ель\nForms ALREADY USED (do not reuse): ёлки\nReviewer's regeneration instruction: x"
+  }
+ ],
+ "details_prompt": [
+  {
+   "card": {
+    "language": "fr",
+    "text": "Il {{c1::faut}} que tu {{c1::viennes}}.",
+    "form_used": "faut viennes",
+    "expression": "falloir",
+    "translation": "Тебе <b>нужно</b> прийти."
+   },
+   "out": "Language: fr\nSentence (cloze filled in): Il faut que tu viennes.\nSentence (cloze marked): Il {{c1::faut}} que tu {{c1::viennes}}.\nClozed form used: faut viennes\nExpression (base form of the clozed item): falloir\nRussian translation: Тебе <b>нужно</b> прийти."
+  },
+  {
+   "card": {
+    "language": "pl",
+    "text": "Ce {{c1::n'est::hint}}&nbsp;pas grave",
+    "form_used": "n'est",
+    "expression": "être",
+    "translation": null
+   },
+   "out": "Language: pl\nSentence (cloze filled in): Ce n'est pas grave\nSentence (cloze marked): Ce {{c1::n'est::hint}}&nbsp;pas grave\nClozed form used: n'est\nExpression (base form of the clozed item): être\nRussian translation: None"
+  },
+  {
+   "card": {},
+   "out": "Language: None\nSentence (cloze filled in): \nSentence (cloze marked): None\nClozed form used: None\nExpression (base form of the clozed item): None\nRussian translation: None"
+  }
+ ]
+}

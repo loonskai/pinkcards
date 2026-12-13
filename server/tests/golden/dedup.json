@@ -1,0 +1,443 @@
+[
+ {
+  "input": "",
+  "normalize": "",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   ""
+  ]
+ },
+ {
+  "input": " ",
+  "normalize": "",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   ""
+  ]
+ },
+ {
+  "input": "Hello World",
+  "normalize": "hello world",
+  "slugify": "hello-world",
+  "dedup_key": [
+   "fr",
+   "hello world"
+  ]
+ },
+ {
+  "input": "  Spaced \t out \n text  ",
+  "normalize": "spaced out text",
+  "slugify": "spaced-out-text",
+  "dedup_key": [
+   "fr",
+   "spaced out text"
+  ]
+ },
+ {
+  "input": "Zażółć gęślą jaźń",
+  "normalize": "zażółć gęślą jaźń",
+  "slugify": "zazo-c-gesla-jazn",
+  "dedup_key": [
+   "fr",
+   "zażółć gęślą jaźń"
+  ]
+ },
+ {
+  "input": "ZAŻÓŁĆ GĘŚLĄ JAŹŃ",
+  "normalize": "zażółć gęślą jaźń",
+  "slugify": "zazo-c-gesla-jazn",
+  "dedup_key": [
+   "fr",
+   "zażółć gęślą jaźń"
+  ]
+ },
+ {
+  "input": "Łódź",
+  "normalize": "łódź",
+  "slugify": "odz",
+  "dedup_key": [
+   "fr",
+   "łódź"
+  ]
+ },
+ {
+  "input": "się",
+  "normalize": "się",
+  "slugify": "sie",
+  "dedup_key": [
+   "fr",
+   "się"
+  ]
+ },
+ {
+  "input": "osiągnąć cel",
+  "normalize": "osiągnąć cel",
+  "slugify": "osiagnac-cel",
+  "dedup_key": [
+   "fr",
+   "osiągnąć cel"
+  ]
+ },
+ {
+  "input": "Ça m'est égal",
+  "normalize": "ça m'est égal",
+  "slugify": "ca-m-est-egal",
+  "dedup_key": [
+   "fr",
+   "ça m'est égal"
+  ]
+ },
+ {
+  "input": "Où est l'hôtel ?",
+  "normalize": "où est l'hôtel ?",
+  "slugify": "ou-est-l-hotel",
+  "dedup_key": [
+   "fr",
+   "où est l'hôtel ?"
+  ]
+ },
+ {
+  "input": "café",
+  "normalize": "café",
+  "slugify": "cafe",
+  "dedup_key": [
+   "fr",
+   "café"
+  ]
+ },
+ {
+  "input": "CAFé CR̀ME",
+  "normalize": "café cr̀me",
+  "slugify": "cafe-crme",
+  "dedup_key": [
+   "fr",
+   "café cr̀me"
+  ]
+ },
+ {
+  "input": "Œuvre complète",
+  "normalize": "œuvre complète",
+  "slugify": "uvre-complete",
+  "dedup_key": [
+   "fr",
+   "œuvre complète"
+  ]
+ },
+ {
+  "input": "coûte que coûte",
+  "normalize": "coûte que coûte",
+  "slugify": "coute-que-coute",
+  "dedup_key": [
+   "fr",
+   "coûte que coûte"
+  ]
+ },
+ {
+  "input": "l’homme",
+  "normalize": "l’homme",
+  "slugify": "l-homme",
+  "dedup_key": [
+   "fr",
+   "l’homme"
+  ]
+ },
+ {
+  "input": "ne … jamais",
+  "normalize": "ne … jamais",
+  "slugify": "ne-jamais",
+  "dedup_key": [
+   "fr",
+   "ne … jamais"
+  ]
+ },
+ {
+  "input": "Привет, мир",
+  "normalize": "привет, мир",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "привет, мир"
+  ]
+ },
+ {
+  "input": "ЁЖИК В ТУМАНЕ",
+  "normalize": "ёжик в тумане",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "ёжик в тумане"
+  ]
+ },
+ {
+  "input": "ёлка",
+  "normalize": "ёлка",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "ёлка"
+  ]
+ },
+ {
+  "input": "Съешь же ещё этих мягких французских булок",
+  "normalize": "съешь же ещё этих мягких французских булок",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "съешь же ещё этих мягких французских булок"
+  ]
+ },
+ {
+  "input": "a b",
+  "normalize": "a b",
+  "slugify": "a-b",
+  "dedup_key": [
+   "fr",
+   "a b"
+  ]
+ },
+ {
+  "input": "a b",
+  "normalize": "a b",
+  "slugify": "a-b",
+  "dedup_key": [
+   "fr",
+   "a b"
+  ]
+ },
+ {
+  "input": "a b　c",
+  "normalize": "a b c",
+  "slugify": "a-b-c",
+  "dedup_key": [
+   "fr",
+   "a b c"
+  ]
+ },
+ {
+  "input": "a\u001cb\u001fc",
+  "normalize": "a b c",
+  "slugify": "a-b-c",
+  "dedup_key": [
+   "fr",
+   "a b c"
+  ]
+ },
+ {
+  "input": "ab",
+  "normalize": "a b",
+  "slugify": "a-b",
+  "dedup_key": [
+   "fr",
+   "a b"
+  ]
+ },
+ {
+  "input": "tab\tand\u000bvt\fff",
+  "normalize": "tab and vt ff",
+  "slugify": "tab-and-vt-ff",
+  "dedup_key": [
+   "fr",
+   "tab and vt ff"
+  ]
+ },
+ {
+  "input": "Straße",
+  "normalize": "straße",
+  "slugify": "stra-e",
+  "dedup_key": [
+   "fr",
+   "straße"
+  ]
+ },
+ {
+  "input": "İstanbul",
+  "normalize": "i̇stanbul",
+  "slugify": "istanbul",
+  "dedup_key": [
+   "fr",
+   "i̇stanbul"
+  ]
+ },
+ {
+  "input": "ΣΊΣΥΦΟΣ",
+  "normalize": "σίσυφος",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "σίσυφος"
+  ]
+ },
+ {
+  "input": "Ǆemal",
+  "normalize": "ǆemal",
+  "slugify": "dzemal",
+  "dedup_key": [
+   "fr",
+   "ǆemal"
+  ]
+ },
+ {
+  "input": "ﬁnancial ﬂow",
+  "normalize": "ﬁnancial ﬂow",
+  "slugify": "financial-flow",
+  "dedup_key": [
+   "fr",
+   "ﬁnancial ﬂow"
+  ]
+ },
+ {
+  "input": "x²",
+  "normalize": "x²",
+  "slugify": "x2",
+  "dedup_key": [
+   "fr",
+   "x²"
+  ]
+ },
+ {
+  "input": "Ⅻ",
+  "normalize": "ⅻ",
+  "slugify": "xii",
+  "dedup_key": [
+   "fr",
+   "ⅻ"
+  ]
+ },
+ {
+  "input": "<b>bold</b> &amp; <i>it</i>",
+  "normalize": "<b>bold</b> &amp; <i>it</i>",
+  "slugify": "b-bold-b-amp-i-it-i",
+  "dedup_key": [
+   "fr",
+   "<b>bold</b> &amp; <i>it</i>"
+  ]
+ },
+ {
+  "input": "Tom &amp; Jerry &lt;3 &nbsp;x&#233;&#x41;",
+  "normalize": "tom &amp; jerry &lt;3 &nbsp;x&#233;&#x41;",
+  "slugify": "tom-amp-jerry-lt-3-nbsp-x-233-x41",
+  "dedup_key": [
+   "fr",
+   "tom &amp; jerry &lt;3 &nbsp;x&#233;&#x41;"
+  ]
+ },
+ {
+  "input": "&copy &notin; &amp",
+  "normalize": "&copy &notin; &amp",
+  "slugify": "copy-notin-amp",
+  "dedup_key": [
+   "fr",
+   "&copy &notin; &amp"
+  ]
+ },
+ {
+  "input": "{{c1::mange}} et {{c1::boit}}",
+  "normalize": "{{c1::mange}} et {{c1::boit}}",
+  "slugify": "c1-mange-et-c1-boit",
+  "dedup_key": [
+   "fr",
+   "{{c1::mange}} et {{c1::boit}}"
+  ]
+ },
+ {
+  "input": "{{c1::ne}} mange {{c1::jamais}} de pain",
+  "normalize": "{{c1::ne}} mange {{c1::jamais}} de pain",
+  "slugify": "c1-ne-mange-c1-jamais-de-pain",
+  "dedup_key": [
+   "fr",
+   "{{c1::ne}} mange {{c1::jamais}} de pain"
+  ]
+ },
+ {
+  "input": "Il {{c1::a mangé::past}} hier",
+  "normalize": "il {{c1::a mangé::past}} hier",
+  "slugify": "il-c1-a-mange-past-hier",
+  "dedup_key": [
+   "fr",
+   "il {{c1::a mangé::past}} hier"
+  ]
+ },
+ {
+  "input": "{{c1::Zjadłem::past tense}} obiad",
+  "normalize": "{{c1::zjadłem::past tense}} obiad",
+  "slugify": "c1-zjad-em-past-tense-obiad",
+  "dedup_key": [
+   "fr",
+   "{{c1::zjadłem::past tense}} obiad"
+  ]
+ },
+ {
+  "input": "line<br>break<br/>and<BR />more",
+  "normalize": "line<br>break<br/>and<br />more",
+  "slugify": "line-br-break-br-and-br-more",
+  "dedup_key": [
+   "fr",
+   "line<br>break<br/>and<br />more"
+  ]
+ },
+ {
+  "input": "<p>para</p><div>block</div><li>item</li>",
+  "normalize": "<p>para</p><div>block</div><li>item</li>",
+  "slugify": "p-para-p-div-block-div-li-item-li",
+  "dedup_key": [
+   "fr",
+   "<p>para</p><div>block</div><li>item</li>"
+  ]
+ },
+ {
+  "input": "The Book: A Story (2nd ed.) — vol. 1",
+  "normalize": "the book: a story (2nd ed.) — vol. 1",
+  "slugify": "the-book-a-story-2nd-ed-vol-1",
+  "dedup_key": [
+   "fr",
+   "the book: a story (2nd ed.) — vol. 1"
+  ]
+ },
+ {
+  "input": "  --Leading and trailing--  ",
+  "normalize": "--leading and trailing--",
+  "slugify": "leading-and-trailing",
+  "dedup_key": [
+   "fr",
+   "--leading and trailing--"
+  ]
+ },
+ {
+  "input": "Émile Zola — Germinal",
+  "normalize": "émile zola — germinal",
+  "slugify": "emile-zola-germinal",
+  "dedup_key": [
+   "fr",
+   "émile zola — germinal"
+  ]
+ },
+ {
+  "input": "Достоевский. Преступление и наказание",
+  "normalize": "достоевский. преступление и наказание",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "достоевский. преступление и наказание"
+  ]
+ },
+ {
+  "input": "日本語のテキスト",
+  "normalize": "日本語のテキスト",
+  "slugify": "",
+  "dedup_key": [
+   "fr",
+   "日本語のテキスト"
+  ]
+ },
+ {
+  "input": "emoji 😀 test",
+  "normalize": "emoji 😀 test",
+  "slugify": "emoji-test",
+  "dedup_key": [
+   "fr",
+   "emoji 😀 test"
+  ]
+ }
+]

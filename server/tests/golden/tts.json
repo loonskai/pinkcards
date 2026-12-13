@@ -1,0 +1,1682 @@
+[
+ {
+  "input": "",
+  "tts_text": "",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "   ",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "97e6e5243cc41d53ebc7f155d703570b7a997085"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "d8c7b0ddae11dc65b3e45a22befcb3c65c72b646"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "01b34271b00964b714658f505f7a3bcd3f0af018"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 1,
+   "file": "pinkcards_1_da39a3ee.mp3"
+  }
+ },
+ {
+  "input": " ",
+  "tts_text": "",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "   ",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "97e6e5243cc41d53ebc7f155d703570b7a997085"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "d8c7b0ddae11dc65b3e45a22befcb3c65c72b646"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "01b34271b00964b714658f505f7a3bcd3f0af018"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 2,
+   "file": "pinkcards_2_da39a3ee.mp3"
+  }
+ },
+ {
+  "input": "Hello World",
+  "tts_text": "Hello World",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "0a4d55a8d778e5022fab701977c5d840bbc486d0"
+   },
+   {
+    "instruction": "   ",
+    "hash": "0a4d55a8d778e5022fab701977c5d840bbc486d0"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "621548858731699ef290bb6ba1e43bbc14e57d56"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "e29971553a43ce8db951e3f82696b1e5ed9a6e76"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "96872ed1b91c079d8f4dac41cb7fe19ec6594c67"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 3,
+   "file": "pinkcards_3_0a4d55a8.mp3"
+  }
+ },
+ {
+  "input": "  Spaced \t out \n text  ",
+  "tts_text": "Spaced out text",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "7b5a9daadf537bec7e66be4c17feec01de09d16e"
+   },
+   {
+    "instruction": "   ",
+    "hash": "7b5a9daadf537bec7e66be4c17feec01de09d16e"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "b6604b8cf18c425d10f016dbe8565f1bdd889ae9"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "356be830548b6d64447c636f32ace143e63cf1fa"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "10e85ec495e2ab5090cf2b36004c26fb9b596529"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 4,
+   "file": "pinkcards_4_7b5a9daa.mp3"
+  }
+ },
+ {
+  "input": "Zażółć gęślą jaźń",
+  "tts_text": "Zażółć gęślą jaźń",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "839b3ecd39c5ac4118a24e3ebee3401b0f62d1fc"
+   },
+   {
+    "instruction": "   ",
+    "hash": "839b3ecd39c5ac4118a24e3ebee3401b0f62d1fc"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "c15cab78866e59af50cd0a40d213eb0341a60c5f"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "af6a97408f5e1bf1111c89d1ddffa87635e2e3a1"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "958f557db7906894b85217048e351dde7f7f0735"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 5,
+   "file": "pinkcards_5_839b3ecd.mp3"
+  }
+ },
+ {
+  "input": "ZAŻÓŁĆ GĘŚLĄ JAŹŃ",
+  "tts_text": "ZAŻÓŁĆ GĘŚLĄ JAŹŃ",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "8f2499c57e807f8cce241585d8e9592f74d819de"
+   },
+   {
+    "instruction": "   ",
+    "hash": "8f2499c57e807f8cce241585d8e9592f74d819de"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "909747def7e5f718313afd4ef7ae2f0fe67bfbd6"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "1e968a50cad552d014fd4a21001b4350bbf04335"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "b39ac1d179bc63cfc98094ef28275541499770bd"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 6,
+   "file": "pinkcards_6_8f2499c5.mp3"
+  }
+ },
+ {
+  "input": "Łódź",
+  "tts_text": "Łódź",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "24ff40f4e08594c57b37b86e61e94b4f6bcde127"
+   },
+   {
+    "instruction": "   ",
+    "hash": "24ff40f4e08594c57b37b86e61e94b4f6bcde127"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "d03fda5f20220e46a815fa5ba07207a9103c1d89"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "fd227f5de46a8a7c18b4c52f3b8ca29c307b7fe5"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "7f53a3b0fd828881c892b1e6797c1904b9ea8bd6"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 7,
+   "file": "pinkcards_7_24ff40f4.mp3"
+  }
+ },
+ {
+  "input": "się",
+  "tts_text": "się",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "8a13792638e83dfaea2dcc4d0df9556b7113c222"
+   },
+   {
+    "instruction": "   ",
+    "hash": "8a13792638e83dfaea2dcc4d0df9556b7113c222"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "5675d857be0ee82489403e64b31f3fe823abffa5"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "4d447efbb525e36a023e32b468cdd09f9bbf1ce4"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "c242771943b813b9e30a246ac2cdcb9ed2ef5720"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 8,
+   "file": "pinkcards_8_8a137926.mp3"
+  }
+ },
+ {
+  "input": "osiągnąć cel",
+  "tts_text": "osiągnąć cel",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "7a3648040f4ada27d5997313ce9c2b6edaebe8d5"
+   },
+   {
+    "instruction": "   ",
+    "hash": "7a3648040f4ada27d5997313ce9c2b6edaebe8d5"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "90c011faf23cbae8fc4aabf3ecebb247ad3cb33e"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "f6b7c7b3a95eb8729eae4e4db9fef16c2fb7229a"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "14751d0ba01943becf08e90dc29e09a64635512a"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 9,
+   "file": "pinkcards_9_7a364804.mp3"
+  }
+ },
+ {
+  "input": "Ça m'est égal",
+  "tts_text": "Ça m'est égal",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "b87104c89ca2ff2cf3b209a15850856b657d7ac8"
+   },
+   {
+    "instruction": "   ",
+    "hash": "b87104c89ca2ff2cf3b209a15850856b657d7ac8"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "744a72dac20bac7ba0df1a7fd998407d1a3357e7"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "a3a43db4fc764fade5199d35673855a9d925d63d"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "46615c505d9e6d4e9d99159a40f0c882b2900c70"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 10,
+   "file": "pinkcards_10_b87104c8.mp3"
+  }
+ },
+ {
+  "input": "Où est l'hôtel ?",
+  "tts_text": "Où est l'hôtel ?",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "3cdfa20be7a2e26d8ff391d0c5831126432ef10b"
+   },
+   {
+    "instruction": "   ",
+    "hash": "3cdfa20be7a2e26d8ff391d0c5831126432ef10b"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "42d0b83c1fe6c4c5102e8991363309a7d9df3fca"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "6edd761aed8fa44fa4f46b2f5e68317d5c62d695"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "9d6f8c55f8eed4f1cce960eebfa47eb4ba42b5e8"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 11,
+   "file": "pinkcards_11_3cdfa20b.mp3"
+  }
+ },
+ {
+  "input": "café",
+  "tts_text": "café",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "36f5c02b5dca4ecc3b2a5ae7a3355b99f24999d5"
+   },
+   {
+    "instruction": "   ",
+    "hash": "36f5c02b5dca4ecc3b2a5ae7a3355b99f24999d5"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "65627abe5dd2157db0e461b66f49ad1a99bcd38d"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "95e95e87c4d2b13b0f0e043c36386c4e411d3430"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "a3fe600ffbbeea500ea141ff14f1b6c780896f79"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 12,
+   "file": "pinkcards_12_36f5c02b.mp3"
+  }
+ },
+ {
+  "input": "CAFé CR̀ME",
+  "tts_text": "CAFé CR̀ME",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "6e257a096c0ddf80cff072723ed41a11c282f2db"
+   },
+   {
+    "instruction": "   ",
+    "hash": "6e257a096c0ddf80cff072723ed41a11c282f2db"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "7db9d6a61b02a831acb619c3d2591bd8070ecd80"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "1be3d792678d63c90ea0e8dc1f5619e760fcff16"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "82172d0a249733c41b8c28fbd9b0361c28d7c657"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 13,
+   "file": "pinkcards_13_6e257a09.mp3"
+  }
+ },
+ {
+  "input": "Œuvre complète",
+  "tts_text": "Œuvre complète",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "f527fed720ca277fc99e677a9bb4ee4ce0590b7f"
+   },
+   {
+    "instruction": "   ",
+    "hash": "f527fed720ca277fc99e677a9bb4ee4ce0590b7f"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "d4e5b7fdfb67f2620ef5537e98ee7dc430cfff36"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "f7f1105ff664f9b1609332daf9c043dc996a378f"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "d6dc2ebb4a08ba681124601bed0bc02ea5935e7e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 14,
+   "file": "pinkcards_14_f527fed7.mp3"
+  }
+ },
+ {
+  "input": "coûte que coûte",
+  "tts_text": "coûte que coûte",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "a81b6fef992b60b43d8c5725ea15436954357a07"
+   },
+   {
+    "instruction": "   ",
+    "hash": "a81b6fef992b60b43d8c5725ea15436954357a07"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "5dc19300f727916ad8d86cdb72a03fb6390de542"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "e0e9a2f47cf2a5fba82d5a5ba6379656df938e37"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "f42f42315253ebbe86d4e569c322cef901ae9933"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 15,
+   "file": "pinkcards_15_a81b6fef.mp3"
+  }
+ },
+ {
+  "input": "l’homme",
+  "tts_text": "l’homme",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "92e7e09f2400ce1c30e09dd42d22ede99d41d335"
+   },
+   {
+    "instruction": "   ",
+    "hash": "92e7e09f2400ce1c30e09dd42d22ede99d41d335"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "f34a5e5cef2067d8bb446ce32738225fbf0e4877"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "fa4e5960c78452f8f72b45c1644a1480658d2dab"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "f6030e5662917e99e60894c52a12d52f98cee0c6"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 16,
+   "file": "pinkcards_16_92e7e09f.mp3"
+  }
+ },
+ {
+  "input": "ne … jamais",
+  "tts_text": "ne … jamais",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "9c3797f7a966a6ed7f03a1f0196a186970936390"
+   },
+   {
+    "instruction": "   ",
+    "hash": "9c3797f7a966a6ed7f03a1f0196a186970936390"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "f3c4937219c0ddc02e2550748270185b1f6d98e1"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "f77db811db753121f46900ef559d32a34a9151d3"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "058e27796fb5f931b222356126af2bb3090680da"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 17,
+   "file": "pinkcards_17_9c3797f7.mp3"
+  }
+ },
+ {
+  "input": "Привет, мир",
+  "tts_text": "Привет, мир",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "26014e5a98a861906afa0bf7256861add8482b0a"
+   },
+   {
+    "instruction": "   ",
+    "hash": "26014e5a98a861906afa0bf7256861add8482b0a"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "c642668f2ee5657f756a372da66803030d5fcd0a"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "d09fb4588cf44687da156109aeff9986d7e4c75c"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "15d2cff29c55aa85a654f15216d19851a0ffd413"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 18,
+   "file": "pinkcards_18_26014e5a.mp3"
+  }
+ },
+ {
+  "input": "ЁЖИК В ТУМАНЕ",
+  "tts_text": "ЁЖИК В ТУМАНЕ",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "0b9aca8a718c116dc2a3e8a43dd3ab93e4a004b9"
+   },
+   {
+    "instruction": "   ",
+    "hash": "0b9aca8a718c116dc2a3e8a43dd3ab93e4a004b9"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "3133c4ee7c4d6458eeb68e0ba801d8b263673cae"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "301895035218d33f717e278540822912c7282290"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "ca66e1fa8d843041be8aee30db571767fef3f153"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 19,
+   "file": "pinkcards_19_0b9aca8a.mp3"
+  }
+ },
+ {
+  "input": "ёлка",
+  "tts_text": "ёлка",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "1a32ce6748eebda525291b6937ed816bd38e0ec1"
+   },
+   {
+    "instruction": "   ",
+    "hash": "1a32ce6748eebda525291b6937ed816bd38e0ec1"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "788911dacf794477cce03462cdf7993178f6bd7f"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "5b2d7af0e25230419e7dc529fd9a291dd5c7c5a4"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "4f091fcb4609d2ccddb9cd803aa6ab1202d38bc0"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 20,
+   "file": "pinkcards_20_1a32ce67.mp3"
+  }
+ },
+ {
+  "input": "Съешь же ещё этих мягких французских булок",
+  "tts_text": "Съешь же ещё этих мягких французских булок",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "748f9a96be8a86d97cf86944d0bfaf3a8542d4ad"
+   },
+   {
+    "instruction": "   ",
+    "hash": "748f9a96be8a86d97cf86944d0bfaf3a8542d4ad"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "851e1b2de16a39db8992c6d583c2088add91f0fc"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "547106ad88762e4169732facc707fcb7646c036e"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "48723bf96348c63bcccbad755ff2eab7ba66a46b"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 21,
+   "file": "pinkcards_21_748f9a96.mp3"
+  }
+ },
+ {
+  "input": "a b",
+  "tts_text": "a b",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "   ",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e2bd56418c6291b6d9040132bdabef91550c2aa1"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "bb60fcbac5deb15a47f47ec7ffaa298fb1d6f6a3"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "03efdffd255845c5df45501a340473a704f7fdb4"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 22,
+   "file": "pinkcards_22_7dbde935.mp3"
+  }
+ },
+ {
+  "input": "a b",
+  "tts_text": "a b",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "   ",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e2bd56418c6291b6d9040132bdabef91550c2aa1"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "bb60fcbac5deb15a47f47ec7ffaa298fb1d6f6a3"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "03efdffd255845c5df45501a340473a704f7fdb4"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 23,
+   "file": "pinkcards_23_7dbde935.mp3"
+  }
+ },
+ {
+  "input": "a b　c",
+  "tts_text": "a b c",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "6b3f339c67bb03d57a7195cf43ed86b12bfdd347"
+   },
+   {
+    "instruction": "   ",
+    "hash": "6b3f339c67bb03d57a7195cf43ed86b12bfdd347"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "43db99c8665d6d4e28fb5a5be2a3ab3ae289398f"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "c22811c9ff712343232f38f358a1f07be822489d"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "3b35a13275a50e523b2e1d4f5a22698b45596d27"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 24,
+   "file": "pinkcards_24_6b3f339c.mp3"
+  }
+ },
+ {
+  "input": "a\u001cb\u001fc",
+  "tts_text": "a b c",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "6b3f339c67bb03d57a7195cf43ed86b12bfdd347"
+   },
+   {
+    "instruction": "   ",
+    "hash": "6b3f339c67bb03d57a7195cf43ed86b12bfdd347"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "43db99c8665d6d4e28fb5a5be2a3ab3ae289398f"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "c22811c9ff712343232f38f358a1f07be822489d"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "3b35a13275a50e523b2e1d4f5a22698b45596d27"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 25,
+   "file": "pinkcards_25_6b3f339c.mp3"
+  }
+ },
+ {
+  "input": "ab",
+  "tts_text": "a b",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "   ",
+    "hash": "7dbde93504122a707f849f2c12bdd9de71b41929"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e2bd56418c6291b6d9040132bdabef91550c2aa1"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "bb60fcbac5deb15a47f47ec7ffaa298fb1d6f6a3"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "03efdffd255845c5df45501a340473a704f7fdb4"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 26,
+   "file": "pinkcards_26_7dbde935.mp3"
+  }
+ },
+ {
+  "input": "tab\tand\u000bvt\fff",
+  "tts_text": "tab and vt ff",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "d50c4be06eaf548e97e2a46b32c4e01825499074"
+   },
+   {
+    "instruction": "   ",
+    "hash": "d50c4be06eaf548e97e2a46b32c4e01825499074"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "92d0e7d58d6dbe2c102ce6a97b688c512c9bb56d"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "f48b48d93fb971b83ba90adae8ee3930d839bcde"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "97d11a5110c648668fe2b26dbea8575dbb784b6a"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 27,
+   "file": "pinkcards_27_d50c4be0.mp3"
+  }
+ },
+ {
+  "input": "Straße",
+  "tts_text": "Straße",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "880c6886fd25455f5534ec8b46e24a832dfb43b3"
+   },
+   {
+    "instruction": "   ",
+    "hash": "880c6886fd25455f5534ec8b46e24a832dfb43b3"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "131f15b6cb39c76e8a1d7932d695b36e87b89609"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "bf895077c089daff04c27ab95c3a8fdfc1ea7bbb"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "3ed1d08ae357f93d21e5cc217d63768d927f957e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 28,
+   "file": "pinkcards_28_880c6886.mp3"
+  }
+ },
+ {
+  "input": "İstanbul",
+  "tts_text": "İstanbul",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "da19ec0a30889dfc79dd54d72118e86a3cc78df7"
+   },
+   {
+    "instruction": "   ",
+    "hash": "da19ec0a30889dfc79dd54d72118e86a3cc78df7"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "ef3846f225c8862145ac62f2e8372452b54d7b9a"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "15d879fbbc358affd7ecfca9efc529a0d1a0d3cf"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "55acc22390495079df2203f9c8f8ea16c20d46ad"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 29,
+   "file": "pinkcards_29_da19ec0a.mp3"
+  }
+ },
+ {
+  "input": "ΣΊΣΥΦΟΣ",
+  "tts_text": "ΣΊΣΥΦΟΣ",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "1865958b52abf9f3f600916141ea927226d383f4"
+   },
+   {
+    "instruction": "   ",
+    "hash": "1865958b52abf9f3f600916141ea927226d383f4"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "29263bd4a3a75ac5454e194bb5bab93780690314"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "b61d299c31ea639e3747a19a09c43b4d1dbcc4da"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "f7c88aaa277e5350be99b4e327cd7045e39fee07"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 30,
+   "file": "pinkcards_30_1865958b.mp3"
+  }
+ },
+ {
+  "input": "Ǆemal",
+  "tts_text": "Ǆemal",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "b6e8fe89fd405f691b5f0bad2bd223eba242f5e1"
+   },
+   {
+    "instruction": "   ",
+    "hash": "b6e8fe89fd405f691b5f0bad2bd223eba242f5e1"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "7e0324aaf9bbc609c3da0bf4ecc193c36964e79a"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "ce1d39d066baacce8c2dab1033c8349e5c7bc02f"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "8fbccdeb1db0e2e9466ca00311484ba4c2d2fa84"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 31,
+   "file": "pinkcards_31_b6e8fe89.mp3"
+  }
+ },
+ {
+  "input": "ﬁnancial ﬂow",
+  "tts_text": "ﬁnancial ﬂow",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "49a3c76574a1baae7a830d2fceb251aa08fad867"
+   },
+   {
+    "instruction": "   ",
+    "hash": "49a3c76574a1baae7a830d2fceb251aa08fad867"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e5f2ea03e7eb00fadad1045562900a0a35fd43ff"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "2504a431df588579f534153fca3c3d523cc6ea30"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "0406bf815a2a980dfd7c00a1dad6f0b69982556e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 32,
+   "file": "pinkcards_32_49a3c765.mp3"
+  }
+ },
+ {
+  "input": "x²",
+  "tts_text": "x²",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "6caab3c9d8a270b26445e679832aca0ca5db35c0"
+   },
+   {
+    "instruction": "   ",
+    "hash": "6caab3c9d8a270b26445e679832aca0ca5db35c0"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "6a6458b592976ce850cd0c92e5b03307fa14c553"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "ac000bc5a975e2475a5c190c9dd5e779a0f5a22b"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "03896cec85548b12f06a2b516e8915e7929a8c27"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 33,
+   "file": "pinkcards_33_6caab3c9.mp3"
+  }
+ },
+ {
+  "input": "Ⅻ",
+  "tts_text": "Ⅻ",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "403220deaa18b87ce9d773d757a7f1226db809d6"
+   },
+   {
+    "instruction": "   ",
+    "hash": "403220deaa18b87ce9d773d757a7f1226db809d6"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "3f9a6fcca00b672630ccbc4e959ba943098875e1"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "411adfbdebda4d5db186b1c00be82e7536346f44"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "72dd6dedea5cb4b4d4f45487786f69ae0bb8c402"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 34,
+   "file": "pinkcards_34_403220de.mp3"
+  }
+ },
+ {
+  "input": "<b>bold</b> &amp; <i>it</i>",
+  "tts_text": "bold & it",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "ca5b07d5073d5843bcc458d31cdca9d75ebb9cc3"
+   },
+   {
+    "instruction": "   ",
+    "hash": "ca5b07d5073d5843bcc458d31cdca9d75ebb9cc3"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "1faaedd67eef5d4ca5a964ae620d6b9bd6998fa5"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "19af00fda14840a37054313e6d2ef6b76961c16f"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "3d15f30ad52768f5a34b82913a87179723a65a81"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 35,
+   "file": "pinkcards_35_ca5b07d5.mp3"
+  }
+ },
+ {
+  "input": "Tom &amp; Jerry &lt;3 &nbsp;x&#233;&#x41;",
+  "tts_text": "Tom & Jerry <3 xéA",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "4fdfeaffd106c64dd52e88ace264a8d525ab1f23"
+   },
+   {
+    "instruction": "   ",
+    "hash": "4fdfeaffd106c64dd52e88ace264a8d525ab1f23"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "8dc91cdd600bf719fe7cdfefcfc8cb8769d5919b"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "b7afe56aabbf809cb4e09472bd8c821c642bfe6c"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "63a488e1f1dd952f60c7a5d30179d0944c1280a6"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 36,
+   "file": "pinkcards_36_4fdfeaff.mp3"
+  }
+ },
+ {
+  "input": "&copy &notin; &amp",
+  "tts_text": "© ∉ &",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "e0b4f13babf1a0ed3638af5f1988a82e539c3ab3"
+   },
+   {
+    "instruction": "   ",
+    "hash": "e0b4f13babf1a0ed3638af5f1988a82e539c3ab3"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "9739ae4c7210dc31591e28f3bef83fb6a8d596c4"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "fd1a69d15b789c4e4a7379158bced1cc9f9e29ef"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "e86432cd7b0f9bec71f53f16001e295de76f0ac8"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 37,
+   "file": "pinkcards_37_e0b4f13b.mp3"
+  }
+ },
+ {
+  "input": "{{c1::mange}} et {{c1::boit}}",
+  "tts_text": "mange et boit",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "9491d188eed301c5aaa34d3c9b5ad199a1547a4a"
+   },
+   {
+    "instruction": "   ",
+    "hash": "9491d188eed301c5aaa34d3c9b5ad199a1547a4a"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "ddb9596bd973ba1ffff3e3e44e2fccaa3c432680"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "70ca0ace334b1afd76fee37b41e37e492bc4276a"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "d9a35b958868d907a755c196df0a8189bc45efc9"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 38,
+   "file": "pinkcards_38_9491d188.mp3"
+  }
+ },
+ {
+  "input": "{{c1::ne}} mange {{c1::jamais}} de pain",
+  "tts_text": "ne mange jamais de pain",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "491a495d232b879542bda1d4d007efa9930aa50f"
+   },
+   {
+    "instruction": "   ",
+    "hash": "491a495d232b879542bda1d4d007efa9930aa50f"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "11ef18b750fd78ab866d367a23047f280644da0c"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "135367d6fb48dfc86c0379da856ee43b284a9768"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "6a919344fbb5ab0297447fb978eb4c529bbd75dc"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 39,
+   "file": "pinkcards_39_491a495d.mp3"
+  }
+ },
+ {
+  "input": "Il {{c1::a mangé::past}} hier",
+  "tts_text": "Il a mangé hier",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "555fe39c119c569c76f9db37aebfc96f0838f43a"
+   },
+   {
+    "instruction": "   ",
+    "hash": "555fe39c119c569c76f9db37aebfc96f0838f43a"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "9c1fa970e3d186878962cd51c11e99a334c9502e"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "7136dd4df9d77e949de03c9be380fb3e2990518e"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "571382c1203139579b983a689c0cb164ecd67eba"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 40,
+   "file": "pinkcards_40_555fe39c.mp3"
+  }
+ },
+ {
+  "input": "{{c1::Zjadłem::past tense}} obiad",
+  "tts_text": "Zjadłem obiad",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "2665bf34d95c05ea62186902d8a41eb377ed0b1e"
+   },
+   {
+    "instruction": "   ",
+    "hash": "2665bf34d95c05ea62186902d8a41eb377ed0b1e"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "575e77f87285bde11bad01f5fab898bcba056ca0"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "067c9fcc3b5525ab95b2c12b6cae3708c73f0743"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "253984e8108706b10a9529bc6d06a2824d147a7e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 41,
+   "file": "pinkcards_41_2665bf34.mp3"
+  }
+ },
+ {
+  "input": "line<br>break<br/>and<BR />more",
+  "tts_text": "line break and more",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "014248f59c818dea073139f43747183f990325a1"
+   },
+   {
+    "instruction": "   ",
+    "hash": "014248f59c818dea073139f43747183f990325a1"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "995524b1cbefc50c86e00378a1b4dfb2702959f3"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "2aefcc237776030fefb0d810d71566ed4ea16927"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "4872db728538f1e2aed66446a85a7455cde3da9f"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 42,
+   "file": "pinkcards_42_014248f5.mp3"
+  }
+ },
+ {
+  "input": "<p>para</p><div>block</div><li>item</li>",
+  "tts_text": "para block item",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "b5fb8f6f9eced38fe375b71efacf240b8905e832"
+   },
+   {
+    "instruction": "   ",
+    "hash": "b5fb8f6f9eced38fe375b71efacf240b8905e832"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "88bd63775b8d15ecfd816e53f3ff20a4c6bf220e"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "082dff06595f3dbf79f01ca608cb5d9733df2f9d"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "bc5c56b060ba94ec1834a608fb1b8f2137cfb10e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 43,
+   "file": "pinkcards_43_b5fb8f6f.mp3"
+  }
+ },
+ {
+  "input": "The Book: A Story (2nd ed.) — vol. 1",
+  "tts_text": "The Book: A Story (2nd ed.) — vol. 1",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "07613a54c88ac2fb3039ee9dc74adfcc7b8be8d9"
+   },
+   {
+    "instruction": "   ",
+    "hash": "07613a54c88ac2fb3039ee9dc74adfcc7b8be8d9"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e3148c8616e7462d65e1d19dd30c9c8e93fa7430"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "8c11a0242dff93d6ebde76e3ede7a0b4860d65bd"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "6d93eaa1f4cca32e650e8fd30c2821f9f0a4c409"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 44,
+   "file": "pinkcards_44_07613a54.mp3"
+  }
+ },
+ {
+  "input": "  --Leading and trailing--  ",
+  "tts_text": "--Leading and trailing--",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "08be100807217f82d23c0163291a3c11a297d51e"
+   },
+   {
+    "instruction": "   ",
+    "hash": "08be100807217f82d23c0163291a3c11a297d51e"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "b8ecafe89b9c31cd0bcf8ce21675ee7c019ddf31"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "e30eaa88d48ebbdb538480f7573fd95845da03d9"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "389296fa43018c466dc24cc181e39c090adb9c14"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 45,
+   "file": "pinkcards_45_08be1008.mp3"
+  }
+ },
+ {
+  "input": "Émile Zola — Germinal",
+  "tts_text": "Émile Zola — Germinal",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "8ce0aea0d6c7e8bb973bdc9ec056fe58a6ec4768"
+   },
+   {
+    "instruction": "   ",
+    "hash": "8ce0aea0d6c7e8bb973bdc9ec056fe58a6ec4768"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "e0123156a1ec209467b5ee5d2ebb2f01030487ac"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "f77dd14b39fa6576e093d040c762c11444b07b18"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "dd87ad93937b872d88ad67250b32ab1e4671c542"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 46,
+   "file": "pinkcards_46_8ce0aea0.mp3"
+  }
+ },
+ {
+  "input": "Достоевский. Преступление и наказание",
+  "tts_text": "Достоевский. Преступление и наказание",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "de91071aeb766b2c5168e17655f4966940d25d51"
+   },
+   {
+    "instruction": "   ",
+    "hash": "de91071aeb766b2c5168e17655f4966940d25d51"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "375dd8ef68ba3375f0d2687858f2a03fcab2081d"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "3d901c703d019bc86f0a177dcfb1d7939989ea01"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "ded77416979513a18677245e43eeb1a9a5450e7e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 47,
+   "file": "pinkcards_47_de91071a.mp3"
+  }
+ },
+ {
+  "input": "日本語のテキスト",
+  "tts_text": "日本語のテキスト",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "5978763927b179070813a25e91274880a2c16892"
+   },
+   {
+    "instruction": "   ",
+    "hash": "5978763927b179070813a25e91274880a2c16892"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "8873fb7f89bd366139188c257001183a779ac78c"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "08a4f48feaff8a32ed210de088c2c6de87ba349b"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "2c9627d9b5e9e2bb698693cb7d7278082ae3952e"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 48,
+   "file": "pinkcards_48_59787639.mp3"
+  }
+ },
+ {
+  "input": "emoji 😀 test",
+  "tts_text": "emoji 😀 test",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "cf2e1143bf28c175a7f37ae8797ce0dbb6d76474"
+   },
+   {
+    "instruction": "   ",
+    "hash": "cf2e1143bf28c175a7f37ae8797ce0dbb6d76474"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "46d90e238502c199748514eb1512ea369e713932"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "acb8a3c5b5d207f3bf44a688131cd967cd9a0ab5"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "240c84e50f7a9567a4c25f387b3f2b373d49daf3"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 49,
+   "file": "pinkcards_49_cf2e1143.mp3"
+  }
+ },
+ {
+  "input": "Il {{c1::ne}} mange {{c1::jamais::adv}} de pain.",
+  "tts_text": "Il ne mange jamais de pain.",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "07063dc6c2b92ec43380540a8a43d1935799538f"
+   },
+   {
+    "instruction": "   ",
+    "hash": "07063dc6c2b92ec43380540a8a43d1935799538f"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "501fc916fe36ac1880b20d23dc261dc21ee60e4d"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "4a12ec3933929e20219236b51e03b06e2d8debc9"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "919e46b02c7d5b3801bc36ede67851a11039e581"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 50,
+   "file": "pinkcards_50_07063dc6.mp3"
+  }
+ },
+ {
+  "input": "{{c2::two}} and {{c10::ten}}",
+  "tts_text": "two and ten",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "425dadbb1dc58413efa41140a926c4d67dac1ca3"
+   },
+   {
+    "instruction": "   ",
+    "hash": "425dadbb1dc58413efa41140a926c4d67dac1ca3"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "26de538829264c49cf74c5742ebc9bf81db7b9ee"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "38d7d658073467bee797e2c207ca97455d30b3ff"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "f48581ca3d692018ff8894c2c02f66df73f141a5"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 51,
+   "file": "pinkcards_51_425dadbb.mp3"
+  }
+ },
+ {
+  "input": "Ce {{c1::n'est}}&nbsp;pas <b>grave</b>.",
+  "tts_text": "Ce n'est pas grave.",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "48840ba6ada36868e0edacc5561c15f59a36706e"
+   },
+   {
+    "instruction": "   ",
+    "hash": "48840ba6ada36868e0edacc5561c15f59a36706e"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "cf6c0494351c6f18b44ad244216993905c0d2936"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "ec9a3d1701b1603a270680ba5e291d9894c880b7"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "79a06787d585af63cb0e45700eb03f299212acd2"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 52,
+   "file": "pinkcards_52_48840ba6.mp3"
+  }
+ },
+ {
+  "input": "Elle a {{c1::mangé}}<br>une pomme",
+  "tts_text": "Elle a mangé une pomme",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "cc7b156cb333f99296c3ddfbd26df183c3435b9d"
+   },
+   {
+    "instruction": "   ",
+    "hash": "cc7b156cb333f99296c3ddfbd26df183c3435b9d"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "32cfcf45567e8f43e547d3502f9149d4db3d9670"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "dd4504b6d195cc11449f6ea240261c61ae78ff0a"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "acebdb8e3c5df28068ef2818e649eed9b9b541ac"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 53,
+   "file": "pinkcards_53_cc7b156c.mp3"
+  }
+ },
+ {
+  "input": "{{c1::multi\nline}} cloze",
+  "tts_text": "multi line cloze",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "b493a53bb2d57f9043f8fbdbcdf7d86c3f238805"
+   },
+   {
+    "instruction": "   ",
+    "hash": "b493a53bb2d57f9043f8fbdbcdf7d86c3f238805"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "5f000dc6c6e748b8f2f11b8c649dc1c3010d47ca"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "588722fa22024a906399d44ad98909a720f8b4c3"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "0dd5f10d715e18fac02b13755b447920ddffadf6"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 54,
+   "file": "pinkcards_54_b493a53b.mp3"
+  }
+ },
+ {
+  "input": "unclosed {{c1::cloze",
+  "tts_text": "unclosed {{c1::cloze",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "f4bbe15b3d16eeb5ef4ecff96659755693b2bdb6"
+   },
+   {
+    "instruction": "   ",
+    "hash": "f4bbe15b3d16eeb5ef4ecff96659755693b2bdb6"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "5604cc223ab42181d4a6b6f749147f63b432040e"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "c67115d520df013b9c04a60248f454429e2bf169"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "1b35db96cc1e07a57e1fcc5d33201c50cdafc93d"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 55,
+   "file": "pinkcards_55_f4bbe15b.mp3"
+  }
+ },
+ {
+  "input": null,
+  "tts_text": "",
+  "text_hash": [
+   {
+    "instruction": "",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "   ",
+    "hash": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
+   },
+   {
+    "instruction": "Speak slowly",
+    "hash": "97e6e5243cc41d53ebc7f155d703570b7a997085"
+   },
+   {
+    "instruction": "  Lentement, avec un accent parisien.  ",
+    "hash": "d8c7b0ddae11dc65b3e45a22befcb3c65c72b646"
+   },
+   {
+    "instruction": "Медленно",
+    "hash": "01b34271b00964b714658f505f7a3bcd3f0af018"
+   }
+  ],
+  "audio_filename": {
+   "card_id": 56,
+   "file": "pinkcards_56_da39a3ee.mp3"
+  }
+ }
+]

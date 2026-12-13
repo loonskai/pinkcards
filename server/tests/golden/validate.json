@@ -1,0 +1,153 @@
+[
+ {
+  "card": {
+   "text": "Il {{c1::mange}} du pain.",
+   "translation": "Он <b>ест</b> хлеб.",
+   "expression": "manger",
+   "form_used": "mange",
+   "is_base_form": false,
+   "language": "fr"
+  },
+  "errors": []
+ },
+ {
+  "card": {
+   "text": "Il {{c1::ne}} mange {{c1::jamais}}.",
+   "translation": "Он <b>никогда не</b> ест.",
+   "expression": "ne ... jamais",
+   "form_used": "ne jamais",
+   "is_base_form": true,
+   "language": "fr"
+  },
+  "errors": []
+ },
+ {
+  "card": {
+   "text": "Il {{c1::ne}} mange {{c1::jamais}}.",
+   "translation": "x <b>y</b>",
+   "expression": "ne … jamais",
+   "form_used": "ne … jamais",
+   "is_base_form": true,
+   "language": "fr"
+  },
+  "errors": []
+ },
+ {
+  "card": {
+   "text": "no cloze here",
+   "translation": "no bold",
+   "expression": " ",
+   "form_used": "x",
+   "is_base_form": false,
+   "language": "FR"
+  },
+  "errors": [
+   "text has no {{c1::…}} cloze",
+   "translation has no <b>…</b>",
+   "expression is empty",
+   "invalid language code 'FR'"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c2::a}} {{c1:: }}",
+   "translation": "<b>\n</b>",
+   "expression": "a",
+   "form_used": "a",
+   "is_base_form": false,
+   "language": "pl"
+  },
+  "errors": [
+   "only c1 is allowed",
+   "empty cloze"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c1::a}} }} extra {{",
+   "translation": "<b>a</b>",
+   "expression": "a",
+   "form_used": "a",
+   "is_base_form": false,
+   "language": "en"
+  },
+  "errors": [
+   "unbalanced braces"
+  ]
+ },
+ {
+  "card": {
+   "text": "Я {{c1::знаю}}",
+   "translation": "<b>знаю</b>",
+   "expression": "знать",
+   "form_used": "знаю ",
+   "is_base_form": true,
+   "language": "ru"
+  },
+  "errors": [
+   "is_base_form is true but form_used != expression"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c1::Ça}} va",
+   "translation": "<b>ok</b>",
+   "expression": "ça",
+   "form_used": "it's \"quoted\"",
+   "is_base_form": false,
+   "language": "fra"
+  },
+  "errors": [
+   "cloze content 'Ça' != form_used 'it\\'s \"quoted\"'",
+   "invalid language code 'fra'"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c1::l'homme}}",
+   "translation": "<b>ok</b>",
+   "expression": "homme",
+   "form_used": "l'homme",
+   "is_base_form": false,
+   "language": null
+  },
+  "errors": [
+   "invalid language code None"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c1::a}}",
+   "translation": "<b>ok</b>",
+   "expression": "a",
+   "form_used": null,
+   "is_base_form": null,
+   "language": "en"
+  },
+  "errors": [
+   "cloze content 'a' != form_used None"
+  ]
+ },
+ {
+  "card": {
+   "text": "{{c1::it's}}",
+   "translation": "<b>ok</b>",
+   "expression": "a",
+   "form_used": "it's\\ \"x\"\t\u0007​",
+   "is_base_form": 0,
+   "language": "en"
+  },
+  "errors": [
+   "cloze content \"it's\" != form_used 'it\\'s\\\\ \"x\"\\t\\x07\\u200b'"
+  ]
+ },
+ {
+  "card": {},
+  "errors": [
+   "text has no {{c1::…}} cloze",
+   "translation has no <b>…</b>",
+   "expression is empty",
+   "invalid language code None"
+  ]
+ }
+]
