@@ -13,7 +13,6 @@ Readwise / Zotero / Google Sheets → SQLite store → generator (OpenRouter) �
 | Tool | Needed for |
 |---|---|
 | [Rust](https://rustup.rs/) (stable, edition 2024) + cargo | Backend (`server/`, binary `anki-cloze`) |
-| [uv](https://docs.astral.sh/uv/) | Legacy Python backend (`backend/`), only until it is removed |
 | Node.js ≥ 18 + npm | UI and the `npm run dev` launcher |
 | Zotero 7+ (desktop, running) | Zotero source |
 | Anki (desktop, running) + [AnkiConnect](https://ankiweb.net/shared/info/2055492159) add-on | Push to Anki |
@@ -21,15 +20,13 @@ Readwise / Zotero / Google Sheets → SQLite store → generator (OpenRouter) �
 ## Quick start
 
 ```bash
-npm run install:all:rust   # root deps + ui deps + `cargo build`
+npm run install:all        # root deps + ui deps + `cargo build`
 cp .env.example .env       # then fill in the two keys below
-npm run dev:rust           # backend (`anki-cloze serve`) on :8000, UI on http://localhost:5173
-npm run test:rust            # backend tests (`cargo test`, no network or Anki needed)
+npm run dev                # backend (`anki-cloze serve`) on :8000, UI on http://localhost:5173
+npm test                   # backend tests (`cargo test`, no network or Anki needed)
 ```
 
 Running the server alone: `cargo run --manifest-path server/Cargo.toml -- serve [--port 8000]`. It reads `config.toml` from the repo root, or the file named by `ANKI_CLOZE_CONFIG`, and `.env` from the same directory.
-
-> Until the Python backend is removed, `npm run dev` / `npm test` / `npm run install:all` still run the old uv-based backend; the `:rust` variants run the Rust one.
 
 `.env` (git-ignored):
 
