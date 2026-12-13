@@ -21,7 +21,7 @@ use crate::dedup::normalize;
 use crate::models::{SourceNoteIn, note_status};
 use crate::py;
 
-/// Schema source: the numbered migrations (identical to `backend/app/store/migrations`).
+/// Schema source: the numbered migrations (copied byte for byte from the former Python backend).
 pub const MIGRATIONS: &[(i64, &str)] = &[
     (1, include_str!("../../migrations/001_init.sql")),
     (2, include_str!("../../migrations/002_audio.sql")),
