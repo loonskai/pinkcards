@@ -1,0 +1,26 @@
+.card {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-card);
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+}
+
+.padMd {
+  padding: var(--space-7);
+}
+
+.padNone {
+  padding: 0;
+}
+
+.glow {
+  background:
+    radial-gradient(circle at 100% 0%, var(--color-glow-ice), transparent 46%),
+    radial-gradient(circle at 0% 100%, var(--color-glow-coral), transparent 42%),
+    var(--color-bg-card);
+}
+
+:global([data-contrast='more']) .glow {
+  background: var(--color-bg-card);
+}
