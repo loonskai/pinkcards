@@ -1,0 +1,43 @@
+.wrap {
+  position: relative;
+  display: inline-block;
+}
+
+.corner {
+  position: relative;
+  display: inline-block;
+  padding-inline: 3px;
+}
+
+.corner::before,
+.corner::after {
+  content: '';
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-color: var(--color-selected);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+}
+
+.corner::before {
+  top: -1px;
+  inset-inline-start: -2px;
+  border-top-width: 2px;
+  border-inline-start-width: 2px;
+}
+
+.corner::after {
+  bottom: -1px;
+  inset-inline-end: -2px;
+  border-bottom-width: 2px;
+  border-inline-end-width: 2px;
+}
+
+.host {
+  position: absolute;
+  top: calc(100% + var(--space-2));
+  inset-inline-start: 0;
+  z-index: 10;
+}

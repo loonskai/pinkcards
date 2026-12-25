@@ -1,0 +1,121 @@
+:host {
+  all: initial;
+  display: block;
+  color: var(--color-text);
+  font: var(--text-ui);
+}
+
+.card {
+  width: 252px;
+  box-sizing: border-box;
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-float);
+  border: 1px solid var(--color-line);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  font: var(--text-ui);
+}
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.from {
+  font: var(--text-caption);
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.toRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toWord {
+  font: var(--text-body);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.level {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-2);
+  height: 22px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--color-line-field);
+  font: var(--text-label);
+  color: var(--color-text);
+  background: var(--color-bg-card);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.useBtn {
+  min-height: 36px;
+  padding: 0 var(--space-4);
+  border: none;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.useBtn:hover {
+  background: var(--color-primary-hover);
+}
+
+.laterBtn {
+  min-height: 36px;
+  padding: 0 var(--space-3);
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-link);
+  font: var(--text-ui);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.laterBtn:hover {
+  background: var(--color-bg-hover);
+}
+
+.moreBtn {
+  margin-inline-start: auto;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.moreBtn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.useBtn:focus-visible,
+.laterBtn:focus-visible,
+.moreBtn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
