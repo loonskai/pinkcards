@@ -1,0 +1,137 @@
+/* wowcabulary — soft design tokens & base styles */
+
+:root {
+  /* Palette */
+  --page: #E9EEF3;
+  --surface: #F6F8FA;
+  --surface-2: #FFFFFF;
+  --ink: #14243B;
+  --muted: #4A5B70;
+  --muted-large: #7A8899;
+  --line: #DCE4EC;
+  --accent: #16809A;
+  --accent-text: #0F6F85;
+  --ice: #6CCFE0;
+  --coral: #FF8A70;
+  --coral-bg: #FFE3DA;
+  --coral-text: #A0461F;
+  --diff-fix-bg: #D3EEF4;
+  --diff-fix-text: #0B5466;
+
+  /* Shadows & glows */
+  --shadow-surface: 0 1px 0 #FFFFFF inset, 0 8px 24px rgba(20, 36, 59, 0.07);
+  --shadow-pill: 0 1px 0 #FFFFFF inset, 0 4px 12px rgba(20, 36, 59, 0.06);
+  --shadow-ink: 0 8px 18px rgba(20, 36, 59, 0.25);
+  --shadow-hero-btn: 0 0 0 14px rgba(255, 255, 255, 0.7), 0 18px 40px rgba(20, 36, 59, 0.35);
+  --shadow-floating: 0 10px 30px rgba(20, 36, 59, 0.12), inset 0 1px 0 #FFFFFF;
+  --glow-ice: radial-gradient(90% 80% at 100% 100%, rgba(108, 207, 224, 0.45), rgba(108, 207, 224, 0) 70%);
+  --glow-coral: radial-gradient(90% 80% at 100% 100%, rgba(255, 138, 112, 0.32), rgba(255, 138, 112, 0) 70%);
+
+  /* Radii */
+  --radius-card: 26px;
+  --radius-shell: 30px;
+  --radius-row: 18px;
+  --radius-input: 16px;
+  --radius-pill: 999px;
+
+  /* Typography */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-brand: "Fredoka", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(22, 128, 154, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: var(--page);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(60% 50% at 100% 0%, rgba(108, 207, 224, 0.16), rgba(108, 207, 224, 0) 70%),
+    radial-gradient(50% 50% at 30% 100%, rgba(255, 138, 112, 0.09), rgba(255, 138, 112, 0) 70%),
+    var(--page);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--accent-text);
+}
+
+a:hover {
+  color: var(--ink);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled {
+  cursor: not-allowed;
+}
+
+:where(button, a, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  box-shadow: var(--focus-ring);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--surface-2);
+  padding: 1px 6px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
