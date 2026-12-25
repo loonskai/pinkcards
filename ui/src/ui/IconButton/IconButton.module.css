@@ -1,0 +1,97 @@
+.wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size-control-md);
+  height: var(--size-control-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-full);
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--duration-fast), color var(--duration-fast);
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.button:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.lg {
+  width: var(--size-control-lg);
+  height: var(--size-control-lg);
+}
+
+.filled {
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--color-selected);
+  color: var(--color-on-selected);
+  box-shadow: none;
+}
+
+.button[aria-pressed='true']:hover {
+  background: var(--color-selected-hover);
+  color: var(--color-on-selected);
+}
+
+.button[aria-disabled='true'] {
+  background: transparent;
+  box-shadow: none;
+  border: 1.5px dashed var(--color-line-field);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.badge {
+  position: absolute;
+  inset-block-start: 2px;
+  inset-inline-end: 0;
+  min-width: 18px;
+  height: 18px;
+  padding-block: 0;
+  padding-inline: 5px;
+  border-radius: var(--radius-full);
+  background: var(--color-danger);
+  color: var(--color-on-danger);
+  font: var(--text-caption);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.tip {
+  position: absolute;
+  inset-block-start: calc(100% + var(--space-2));
+  inset-inline-start: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-tooltip);
+  color: var(--color-on-tooltip);
+  box-shadow: 0 0 0 1px var(--color-line-field);
+  font: var(--text-ui);
+  white-space: nowrap;
+  pointer-events: none;
+}
