@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { AnkiDecks, api, Job, JobStart, SettingsPayload, TtsVoices } from "./api";
-import { Switch } from "./components/Switch";
+import { Switch } from "./ui/Switch/Switch";
 import { IconPlay } from "./components/Icons";
 
 type Props = {
