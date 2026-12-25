@@ -1,0 +1,30 @@
+.root {
+  width: 100%;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  text-align: start;
+}
+
+.preview {
+  width: 100%;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text);
+}
+
+.text {
+  margin: 0;
+  font: var(--text-ui);
+  color: var(--color-text-muted);
+}
