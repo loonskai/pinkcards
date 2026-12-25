@@ -1,0 +1,70 @@
+# wowcabulary design system
+
+> Read the spec of a component before you write or change it. Use only names from tokens.css. When a spec and the code disagree, stop and say so.
+
+## Values
+- [tokens.css](tokens.css): every colour, size, corner, shadow and duration, light and dark
+- [tokens.json](tokens.json): the same with descriptions, by theme
+- [components.css](components.css): reference styles for every component
+- [reference/](reference/): the drawn markup of each component, light and dark. [pictures/](pictures/) shows the same as images
+
+## Checks
+- [check-tokens.mjs](starter/ui/src/styles/check-tokens.mjs): run with `npm run check:tokens`; fails on raw values and unknown token names
+
+## Actions
+- [Button](specs/Button.md): Starts something. One main button per screen, everything else quieter.
+- [IconButton](specs/IconButton.md): A button with only a picture, where the meaning is well known.
+- [PlayButton](specs/PlayButton.md): The big round start on Today. The only button of this size.
+
+## Inputs
+- [TextField](specs/TextField.md): One line or several lines of text, with its label, hint and error.
+- [SearchField](specs/SearchField.md): Search with filter words inside: lang:fr source:zotero.
+- [Combobox](specs/Combobox.md): Pick one or several from a long list by typing. For 6 options or fewer use RadioGroup or Checkbox.
+- [Checkbox](specs/Checkbox.md): Turn on any number of things in a list. Takes effect when the form is saved.
+- [RadioGroup](specs/RadioGroup.md): Pick exactly one of 2 to 6. Cards when the choice needs a line of explanation.
+- [Switch](specs/Switch.md): Turns one setting on or off at once.
+- [SegmentedControl](specs/SegmentedControl.md): Switch between 2 to 4 views of the same thing.
+- [FilterChip](specs/FilterChip.md): Narrow a list. Several can be on. Shows how many cards each one leaves.
+
+## Feedback
+- [Toast](specs/Toast.md): Says what just happened, in a corner, without stopping you.
+- [Banner](specs/Banner.md): A message that stays in the page while the problem lasts.
+- [StatusPill](specs/StatusPill.md): One word about the state of a source or a job.
+- [ProgressBar](specs/ProgressBar.md): How far a job is, or how much of an allowance is used.
+- [JobRow](specs/JobRow.md): One background job: making, approving, pushing or exporting cards.
+- [Skeleton](specs/Skeleton.md): The shape of what is coming, when loading takes over 300 ms.
+- [EmptyState](specs/EmptyState.md): What to do when there is nothing yet, or nothing left.
+
+## Overlays
+- [Dialog](specs/Dialog.md): Stops everything for one decision. Used only for things you cannot undo.
+- [SidePanel](specs/SidePanel.md): Look at one card without leaving the list.
+- [BottomSheet](specs/BottomSheet.md): The phone version of a menu, a filter list or a side panel.
+- [Menu](specs/Menu.md): A short list of actions or choices that opens from a button.
+- [Tooltip](specs/Tooltip.md): Names an icon, or gives one tip the first time (coach tip).
+
+## Navigation
+- [Sidebar](specs/Sidebar.md): Main navigation on a computer, with the state of every source.
+- [TopBar](specs/TopBar.md): Search, theme, notifications and account, the same on every page.
+- [Notifications](specs/Notifications.md): The list behind the bell: what happened while you were away.
+- [TabBar](specs/TabBar.md): Main navigation on a phone.
+- [Breadcrumb](specs/Breadcrumb.md): Where you are in Settings, with a quick switch to a neighbour.
+
+## Data
+- [Card](specs/Card.md): The base surface. Every page is made of these.
+- [CardRow](specs/CardRow.md): One word card in a list, with ticks for many and Undo after deleting.
+- [Tag](specs/Tag.md): Small facts: tag, level, language and keyboard key. Never clickable.
+- [StatTile](specs/StatTile.md): One number with its meaning.
+- [SourceRow](specs/SourceRow.md): A place words come from, with its state and one action.
+- [PlanCard](specs/PlanCard.md): Free or Plus, with what you get and the price.
+
+## Learning
+- [ClozeSentence](specs/ClozeSentence.md): The sentence with a gap. The heart of a review.
+- [AnswerField](specs/AnswerField.md): Type or say the missing word.
+- [AnswerDiff](specs/AnswerDiff.md): Shows your answer letter by letter, kindly.
+- [RatingBar](specs/RatingBar.md): How well did you know it? Decides when the card comes back.
+- [AudioButton](specs/AudioButton.md): Plays a word or a sentence.
+- [WeekStrip](specs/WeekStrip.md): Your week without pressure: reviewed, word added, or a day off.
+
+## Extension
+- [Nudge](specs/Nudge.md): On any web page: offers a word you are learning for one you just typed.
+
