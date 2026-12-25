@@ -1,0 +1,145 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.label {
+  font: var(--text-ui);
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: start;
+}
+
+.msg {
+  display: flex;
+  gap: 6px;
+  align-items: flex-start;
+  font: var(--text-ui);
+  text-align: start;
+}
+
+.msgError {
+  color: var(--color-danger-text);
+}
+
+.msgWarn {
+  color: var(--color-warning);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-control-md);
+  padding-block: 0;
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-field);
+  box-sizing: border-box;
+  transition: box-shadow var(--duration-fast);
+}
+
+.box:hover {
+  box-shadow: inset 0 0 0 1.5px var(--color-text-muted);
+}
+
+.box:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--color-selected);
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.error {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+.error:hover {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.warn {
+  box-shadow: inset 0 0 0 2px var(--color-warning);
+}
+.warn:hover {
+  box-shadow: inset 0 0 0 2px var(--color-warning);
+}
+
+.readonly {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+.readonly:hover {
+  box-shadow: inset 0 0 0 1px var(--color-line);
+}
+
+.area {
+  align-items: flex-start;
+  min-height: 84px;
+  padding-block: var(--space-4);
+  padding-inline: var(--space-5);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: start;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.copyBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  padding: var(--space-2);
+  margin-inline-end: calc(-1 * var(--space-2));
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  flex: none;
+  font: var(--text-caption);
+  font-weight: 600;
+}
+
+.copyBtn:hover {
+  background: var(--color-bg-hover);
+  color: var(--color-text);
+}
+
+.copyBtn:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.copiedText {
+  color: var(--color-link);
+}
+
+.hint {
+  font: var(--text-ui);
+  color: var(--color-text-muted);
+  text-align: start;
+}
