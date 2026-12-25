@@ -1,0 +1,80 @@
+.nav {
+  max-width: 100%;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: var(--space-2);
+  font: var(--text-ui);
+}
+
+.li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.link {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+.sep {
+  flex: none;
+  color: var(--color-text-muted);
+  user-select: none;
+}
+
+.current {
+  color: var(--color-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.chip {
+  min-height: var(--size-control-md);
+  padding: 0 var(--space-4);
+  border-radius: var(--radius-full);
+  border: 1.5px solid var(--color-line-field);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  font: var(--text-ui);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background var(--duration-fast) var(--ease-out);
+}
+
+.chip:hover {
+  background: var(--color-bg-hover);
+}
+
+.chip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .middle {
+    flex: 1 1 auto;
+    max-width: 88px;
+  }
+}
