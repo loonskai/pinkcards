@@ -1,0 +1,27 @@
+.wrap {
+  display: inline-block;
+  flex: none;
+  line-height: 0;
+}
+
+.light {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.dark {
+  display: none;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+:global([data-theme='dark']) .light {
+  display: none;
+}
+
+:global([data-theme='dark']) .dark {
+  display: block;
+}
