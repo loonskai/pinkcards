@@ -1,0 +1,180 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  text-align: start;
+}
+
+.label {
+  font: var(--text-ui);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--size-control-md);
+  padding-block: 0;
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-field);
+  box-sizing: border-box;
+  transition: box-shadow var(--duration-fast);
+}
+
+.boxOpen,
+.box:focus-within {
+  box-shadow: inset 0 0 0 1.5px var(--color-selected);
+}
+
+.box:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.icon {
+  color: var(--color-text-muted);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--color-text);
+  font: var(--text-body);
+  text-align: start;
+  outline: none;
+  padding: 0;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.count {
+  font: var(--text-caption);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background: none;
+  color: var(--color-text-muted);
+  padding: var(--space-1);
+  margin-inline-end: calc(-1 * var(--space-2));
+  cursor: pointer;
+}
+
+.positioner {
+  z-index: 40;
+  width: var(--anchor-width);
+}
+
+.popup {
+  padding: var(--space-3);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-raised);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 300px;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+.bulkBar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-inline: var(--space-2);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  outline: none;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.groupLabel {
+  padding-block-start: var(--space-3);
+  padding-block-end: var(--space-1);
+  padding-inline: var(--space-4);
+  font: var(--text-label);
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-control-md);
+  padding-block: 0;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  font: var(--text-ui);
+  color: var(--color-text);
+  cursor: pointer;
+  user-select: none;
+}
+
+.opt:hover,
+.opt[data-highlighted] {
+  background: var(--color-bg-hover);
+}
+
+.opt[aria-selected='true'],
+.opt[data-selected] {
+  background: var(--color-selected-tint);
+  font-weight: 600;
+}
+
+.optLabel {
+  flex: 1;
+  min-width: 0;
+}
+
+.tick {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-field);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-on-selected);
+}
+
+.tickOn {
+  background: var(--color-selected);
+  box-shadow: none;
+}
+
+.empty {
+  padding-block: var(--space-4);
+  padding-inline: var(--space-4);
+  font: var(--text-ui);
+  color: var(--color-text-muted);
+}
