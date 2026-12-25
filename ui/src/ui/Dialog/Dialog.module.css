@@ -1,0 +1,46 @@
+.dialog {
+  border: 0;
+  border-radius: var(--radius-2xl);
+  background: var(--color-bg-card);
+  color: var(--color-text);
+  box-shadow: var(--shadow-dialog);
+  padding: var(--space-7);
+  width: calc(100% - var(--space-8));
+  max-width: 440px;
+  box-sizing: border-box;
+  margin: auto;
+  text-align: start;
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.title {
+  margin: 0;
+  font: var(--text-heading);
+  letter-spacing: var(--tracking-heading);
+  color: var(--color-text);
+}
+
+.body {
+  font: var(--text-ui);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.safeMarker {
+  /* marker class */
+}
