@@ -4,7 +4,12 @@
   "scripts": {
     "dev": "concurrently -k -n api,ui -c blue,magenta \"cargo run --manifest-path server/Cargo.toml -- serve --port 8000\" \"npm --prefix ui run dev\"",
     "install:all": "npm install && npm --prefix ui install && cargo build --manifest-path server/Cargo.toml",
-    "test": "cargo test --manifest-path server/Cargo.toml"
+    "test": "cargo test --manifest-path server/Cargo.toml",
+    "storybook": "npm --prefix ui run storybook",
+    "test:stories": "npm --prefix ui run test:stories",
+    "test:visual": "npm --prefix ui run test:visual",
+    "test:visual:update": "npm --prefix ui run test:visual:update",
+    "check:tokens": "npm --prefix ui run check:tokens"
   },
   "devDependencies": {
     "concurrently": "^9.0.0"

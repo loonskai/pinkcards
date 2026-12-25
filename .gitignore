@@ -14,3 +14,6 @@ dist/
 *.apkg
 data/audio/
 target/
+storybook-static/
+playwright-report/
+test-results/
