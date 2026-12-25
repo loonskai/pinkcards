@@ -1,0 +1,49 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font: var(--text-ui);
+}
+
+.label {
+  color: var(--color-text);
+  text-align: start;
+}
+
+.valueText {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.bar {
+  height: 8px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-track);
+  overflow: hidden;
+  width: 100%;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-full);
+  background: var(--color-selected);
+  transition: width var(--duration-fast);
+}
+
+.near .fill {
+  background: var(--color-warning);
+}
+
+.full .fill {
+  background: var(--color-danger);
+}
