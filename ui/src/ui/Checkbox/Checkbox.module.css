@@ -1,0 +1,119 @@
+.outer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.native {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.plain {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-control-md);
+  cursor: pointer;
+  color: var(--color-text);
+  font: var(--text-ui);
+}
+
+.plainLabel {
+  text-align: start;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-field);
+  width: 100%;
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background var(--duration-fast);
+}
+
+.card:hover {
+  background: var(--color-bg-hover);
+}
+
+.cardOn {
+  background: var(--color-selected-tint);
+  box-shadow: inset 0 0 0 2px var(--color-selected);
+}
+
+.cardOn:hover {
+  background: var(--color-selected-tint);
+}
+
+.cardText {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  text-align: start;
+}
+
+.cardLabel {
+  font: var(--text-ui);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.cardOn .cardLabel {
+  font-weight: 700;
+}
+
+.description {
+  font: var(--text-ui);
+  color: var(--color-text-muted);
+}
+
+.tick {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-xs);
+  background: var(--color-bg-surface);
+  box-shadow: inset 0 0 0 1.5px var(--color-line-field);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--color-on-selected);
+  transition: background var(--duration-fast);
+}
+
+.tickOn {
+  background: var(--color-selected);
+  box-shadow: none;
+}
+
+.tickError {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.native:focus-visible + .tick {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.card:has(.native:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.errorText {
+  font: var(--text-ui);
+  color: var(--color-danger-text);
+  text-align: start;
+}
