@@ -1,4 +1,12 @@
-import { useEffect, useId, useState, type MouseEvent, type ReactNode } from 'react';
+import {
+  forwardRef,
+  useEffect,
+  useId,
+  useState,
+  type ButtonHTMLAttributes,
+  type MouseEvent,
+  type ReactNode,
+} from 'react';
 import { Icon, type IconName } from '../Icon/Icon';
 import styles from './Button.module.css';
 
@@ -25,7 +33,13 @@ type StateProps =
       blockedReason?: string;
     };
 
-export type ButtonProps = VariantSizeProps &
+type ExtraButtonAttrs = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'children' | 'type' | 'className' | 'onClick' | 'disabled'
+>;
+
+export type ButtonProps = ExtraButtonAttrs &
+  VariantSizeProps &
   StateProps & {
     children: ReactNode;
     icon?: IconName;
@@ -35,20 +49,25 @@ export type ButtonProps = VariantSizeProps &
     onClick: (event: MouseEvent<HTMLButtonElement>) => void;
   };
 
-export function Button({
-  children,
-  variant = 'secondary',
-  size = 'md',
-  icon,
-  busy,
-  done,
-  doneFor = 4000,
-  blockedReason,
-  type = 'button',
-  block = false,
-  className,
-  onClick,
-}: ButtonProps) {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    children,
+    variant = 'secondary',
+    size = 'md',
+    icon,
+    busy,
+    done,
+    doneFor = 4000,
+    blockedReason,
+    type = 'button',
+    block = false,
+    className,
+    onClick,
+    'aria-describedby': ariaDescribedBy,
+    ...rest
+  },
+  ref,
+) {
   const reasonId = useId();
   const [showingDone, setShowingDone] = useState(Boolean(done));
 
@@ -83,6 +102,9 @@ export function Button({
     .filter(Boolean)
     .join(' ');
 
+  const describedBy =
+    [ariaDescribedBy ?? '', isBlocked ? reasonId : ''].filter(Boolean).join(' ') || undefined;
+
   const normalContent = (
     <>
       {icon && <Icon name={icon} size={size === 'sm' ? 16 : 18} />}
@@ -110,12 +132,14 @@ export function Button({
   return (
     <>
       <button
+        {...rest}
+        ref={ref}
         type={type}
         className={classes}
         aria-disabled={isBlocked ? true : undefined}
         aria-busy={isBusy ? true : undefined}
-        aria-describedby={isBlocked ? reasonId : undefined}
-        title={blockedReason}
+        aria-describedby={describedBy}
+        title={blockedReason ?? rest.title}
         onClick={isBlocked || isBusy ? undefined : onClick}
       >
         {progressPct !== undefined && (
@@ -123,10 +147,18 @@ export function Button({
         )}
         {done ? (
           <span className={styles.swap}>
-            <span className={styles.layer} data-hidden={isDone ? 'true' : undefined} aria-hidden={isDone || undefined}>
+            <span
+              className={styles.layer}
+              data-hidden={isDone ? 'true' : undefined}
+              aria-hidden={isDone || undefined}
+            >
               {normalContent}
             </span>
-            <span className={styles.layer} data-hidden={!isDone ? 'true' : undefined} aria-hidden={!isDone || undefined}>
+            <span
+              className={styles.layer}
+              data-hidden={!isDone ? 'true' : undefined}
+              aria-hidden={!isDone || undefined}
+            >
               {doneContent}
             </span>
           </span>
@@ -143,4 +175,4 @@ export function Button({
       )}
     </>
   );
-}
+});

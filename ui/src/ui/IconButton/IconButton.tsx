@@ -1,4 +1,11 @@
-import { useId, useState, type KeyboardEvent, type MouseEvent } from 'react';
+import {
+  forwardRef,
+  useId,
+  useState,
+  type ButtonHTMLAttributes,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import { Icon, type IconName } from '../Icon/Icon';
 import styles from './IconButton.module.css';
 
@@ -6,28 +13,44 @@ type PressedOrCount =
   | { pressed: boolean; count?: never }
   | { count?: number; pressed?: never };
 
-export type IconButtonProps = PressedOrCount & {
-  icon: IconName;
-  /** Read aloud and shown as tooltip. */
-  label: string;
-  size?: 'md' | 'lg';
-  filled?: boolean;
-  blockedReason?: string;
-  className?: string;
-  onClick: (event: MouseEvent<HTMLButtonElement>) => void;
-};
+type ExtraButtonAttrs = Omit<
+  ButtonHTMLAttributes<HTMLButtonElement>,
+  'children' | 'type' | 'className' | 'onClick' | 'disabled'
+>;
 
-export function IconButton({
-  icon,
-  label,
-  size = 'md',
-  filled = false,
-  pressed,
-  count,
-  blockedReason,
-  className,
-  onClick,
-}: IconButtonProps) {
+export type IconButtonProps = ExtraButtonAttrs &
+  PressedOrCount & {
+    icon: IconName;
+    /** Read aloud and shown as tooltip. */
+    label: string;
+    size?: 'md' | 'lg';
+    filled?: boolean;
+    blockedReason?: string;
+    className?: string;
+    onClick: (event: MouseEvent<HTMLButtonElement>) => void;
+  };
+
+export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton(
+  {
+    icon,
+    label,
+    size = 'md',
+    filled = false,
+    pressed,
+    count,
+    blockedReason,
+    className,
+    onClick,
+    onMouseEnter,
+    onMouseLeave,
+    onFocus,
+    onBlur,
+    onKeyDown,
+    'aria-describedby': ariaDescribedBy,
+    ...rest
+  },
+  ref,
+) {
   const tooltipId = useId();
   const reasonId = useId();
   const [hovered, setHovered] = useState(false);
@@ -40,17 +63,16 @@ export function IconButton({
   const tooltipOpen = (hovered || focused) && !dismissed;
   const isBlocked = Boolean(blockedReason);
 
-  const describedBy = [
-    tooltipOpen ? tooltipId : '',
-    isBlocked ? reasonId : '',
-  ]
-    .filter(Boolean)
-    .join(' ') || undefined;
+  const describedBy =
+    [ariaDescribedBy ?? '', tooltipOpen ? tooltipId : '', isBlocked ? reasonId : '']
+      .filter(Boolean)
+      .join(' ') || undefined;
 
   function handleKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.key === 'Escape' && tooltipOpen) {
       setDismissed(true);
     }
+    onKeyDown?.(event);
   }
 
   const classes = [
@@ -65,6 +87,8 @@ export function IconButton({
   return (
     <span className={styles.wrap}>
       <button
+        {...rest}
+        ref={ref}
         type="button"
         className={classes}
         aria-label={accessibleLabel}
@@ -72,18 +96,24 @@ export function IconButton({
         aria-disabled={isBlocked ? true : undefined}
         aria-describedby={describedBy}
         onClick={isBlocked ? undefined : onClick}
-        onMouseEnter={() => {
+        onMouseEnter={(e) => {
           setHovered(true);
           setDismissed(false);
+          onMouseEnter?.(e);
         }}
-        onMouseLeave={() => setHovered(false)}
-        onFocus={() => {
+        onMouseLeave={(e) => {
+          setHovered(false);
+          onMouseLeave?.(e);
+        }}
+        onFocus={(e) => {
           setFocused(true);
           setDismissed(false);
+          onFocus?.(e);
         }}
-        onBlur={() => {
+        onBlur={(e) => {
           setFocused(false);
           setDismissed(false);
+          onBlur?.(e);
         }}
         onKeyDown={handleKeyDown}
       >
@@ -106,4 +136,4 @@ export function IconButton({
       )}
     </span>
   );
-}
+});
