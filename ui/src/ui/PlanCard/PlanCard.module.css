@@ -1,0 +1,72 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  background: var(--color-bg-card);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  box-sizing: border-box;
+}
+
+.highlighted {
+  box-shadow: inset 0 0 0 2px var(--color-selected), var(--shadow-card);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.name {
+  margin: 0;
+  font: var(--text-heading);
+  color: var(--color-text);
+}
+
+.priceBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.price {
+  font: var(--text-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.tax {
+  font: var(--text-caption);
+  color: var(--color-text-muted);
+}
+
+.features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1;
+}
+
+.feature {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-ui);
+  color: var(--color-text);
+}
+
+.check {
+  flex: none;
+  color: var(--color-text);
+}
+
+.cta {
+  margin-top: var(--space-2);
+}
