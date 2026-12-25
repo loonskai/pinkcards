@@ -1,0 +1,93 @@
+.positioner {
+  z-index: 50;
+}
+
+.tip {
+  display: inline-block;
+  padding-block: var(--space-3);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-tooltip);
+  color: var(--color-on-tooltip);
+  box-shadow: 0 0 0 1px var(--color-line-field);
+  font: var(--text-ui);
+  max-width: 300px;
+  text-align: start;
+}
+
+.row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.arrow {
+  width: 10px;
+  height: 10px;
+  background: var(--color-tooltip);
+  transform: rotate(45deg);
+}
+
+.coachWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.coach {
+  position: absolute;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-width: 220px;
+}
+
+.coach-top {
+  inset-block-end: calc(100% + var(--space-3));
+  inset-inline-start: 0;
+}
+
+.coach-bottom {
+  inset-block-start: calc(100% + var(--space-3));
+  inset-inline-start: 0;
+}
+
+.coach-start {
+  inset-inline-end: calc(100% + var(--space-3));
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.coach-end {
+  inset-inline-start: calc(100% + var(--space-3));
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+}
+
+.coachText {
+  font: var(--text-ui);
+}
+
+.coachTitle {
+  font-weight: 700;
+}
+
+.gotIt {
+  border: 0;
+  background: none;
+  color: var(--color-on-tooltip);
+  font: var(--text-ui);
+  font-weight: 600;
+  text-decoration: underline;
+  min-height: var(--size-control-sm);
+  padding: 0;
+  cursor: pointer;
+}
+
+.gotIt:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
