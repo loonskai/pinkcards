@@ -11,22 +11,25 @@ type DetailProps =
 
 export type StatusPillProps = DetailProps & {
   size?: StatusPillSize;
+  /** Short label variant for tight spaces like Sidebar ("Lost" instead of "Connection lost"). */
+  compact?: boolean;
   /** Optional subject name used when announcing a status change politely (e.g. "Zotero"). */
   subject?: string;
   className?: string;
 };
 
-const CONFIG: Record<StatusKind, { label: string; icon?: IconName; tone: string }> = {
+const CONFIG: Record<StatusKind, { label: string; shortLabel?: string; icon?: IconName; tone: string }> = {
   synced: { label: 'Synced', icon: 'check', tone: 'success' },
   syncing: { label: 'Syncing', icon: 'sync', tone: 'info' },
-  lost: { label: 'Connection lost', icon: 'close', tone: 'error' },
-  look: { label: 'Needs a look', icon: 'warning', tone: 'warning' },
+  lost: { label: 'Connection lost', shortLabel: 'Lost', icon: 'close', tone: 'error' },
+  look: { label: 'Needs a look', shortLabel: 'Look', icon: 'warning', tone: 'warning' },
   paused: { label: 'Paused', icon: 'pause', tone: 'paused' },
-  none: { label: 'Not connected', tone: 'none' },
+  none: { label: 'Not connected', shortLabel: 'Off', tone: 'none' },
 };
 
-export function StatusPill({ status, size = 'sm', detail, subject, className }: StatusPillProps) {
-  const { label, icon, tone } = CONFIG[status];
+export function StatusPill({ status, size = 'sm', compact = false, detail, subject, className }: StatusPillProps) {
+  const { label, shortLabel, icon, tone } = CONFIG[status];
+  const displayLabel = compact && shortLabel ? shortLabel : label;
   const prevStatus = useRef<StatusKind>(status);
   const [announcement, setAnnouncement] = useState('');
 
@@ -56,7 +59,7 @@ export function StatusPill({ status, size = 'sm', detail, subject, className }: 
           </span>
         )}
         <span>
-          {label}
+          {displayLabel}
           {status === 'syncing' && detail ? ` ${detail}` : ''}
         </span>
       </span>
