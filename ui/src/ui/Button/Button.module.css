@@ -1,10 +1,12 @@
 .button {
+  position: relative;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-3);
   min-height: var(--size-control-md);
-  padding: 0 var(--space-6);
+  padding-block: 0;
+  padding-inline: var(--space-6);
   border: 0;
   border-radius: var(--radius-full);
   background: none;
@@ -12,15 +14,17 @@
   font: var(--text-ui);
   font-weight: 600;
   white-space: nowrap;
+  text-align: start;
   cursor: pointer;
   transition: background var(--duration-fast);
 }
 .button:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
 .button:active { transform: scale(0.98); }
 
-.sm { min-height: var(--size-control-sm); padding: 0 var(--space-5); }
+.sm { min-height: var(--size-control-sm); padding-inline: var(--space-5); }
 .md { min-height: var(--size-control-md); }
-.lg { min-height: var(--size-control-lg); padding: 0 var(--space-7); font: var(--text-body); font-weight: 600; }
+.lg { min-height: var(--size-control-lg); padding-inline: var(--space-7); font: var(--text-body); font-weight: 600; }
+.block { width: 100%; }
 
 .primary { background: var(--color-primary); color: var(--color-on-primary); box-shadow: var(--shadow-button); }
 .primary:hover { background: var(--color-primary-hover); }
@@ -38,4 +42,70 @@
   box-shadow: none;
   color: var(--color-text-muted);
   cursor: not-allowed;
+}
+
+.busy {
+  background: var(--color-bg-surface);
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1.5px var(--color-selected);
+  cursor: progress;
+}
+.busy:active { transform: none; }
+
+.fill {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  background: var(--color-good-tint);
+  pointer-events: none;
+}
+
+.done {
+  background: var(--color-selected-tint);
+  color: var(--color-link);
+  box-shadow: none;
+}
+
+.content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.swap {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.layer {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.layer[data-hidden='true'] {
+  visibility: hidden;
+}
+
+.spin {
+  width: 16px;
+  height: 16px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--color-selected);
+  border-inline-end-color: transparent;
+  flex: none;
+  animation: spin var(--duration-spin) linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin { animation: none; }
 }
